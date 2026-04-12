@@ -26,6 +26,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const whatsappMessage = language === 'en'
         ? 'Hello Ischia Transfer Service, I would like information about a private transfer from [pickup] to [destination].'
         : "Ciao Ischia Transfer Service, vorrei informazioni per un transfer privato da [partenza] a [destinazione].";
+    const heroBookingSubmitLabels = {
+        collapsed: language === 'en' ? 'Continue' : 'Continua',
+        expanded: language === 'en' ? 'Request quote' : 'Richiedi preventivo',
+    };
     const messages = language === 'en'
         ? {
             bookingUnavailable: 'Online booking is not available on this page. Message us on WhatsApp for a quick reply.',
@@ -628,22 +632,26 @@ document.addEventListener('DOMContentLoaded', () => {
         const draft = readDraft(storageKeys.heroDraft);
         const defaults = {
             name: draft['hero-name'] || '',
+            phone: draft['hero-phone'] || '',
             service: draft['hero-service'] || '',
             arrival: draft['hero-arrival'] || '',
             route: draft['hero-route'] || '',
             people: draft['hero-people'] || '',
             luggage: draft['hero-luggage'] || '',
             date: draft['hero-date'] || '',
+            email: draft['hero-email'] || '',
+            time: draft['hero-time'] || '',
+            notes: draft['hero-notes'] || '',
         };
 
-        ['hero-name', 'hero-service', 'hero-arrival', 'hero-route', 'hero-people', 'hero-luggage', 'hero-date'].forEach((fieldName) => {
+        ['hero-name', 'hero-phone', 'hero-service', 'hero-arrival', 'hero-route', 'hero-people', 'hero-luggage', 'hero-date', 'hero-email', 'hero-time', 'hero-notes'].forEach((fieldName) => {
             const field = heroBookingForm.querySelector(`[name="${fieldName}"]`);
             if (field && !field.value && defaults[fieldName.replace('hero-', '')]) {
                 field.value = defaults[fieldName.replace('hero-', '')];
             }
         });
 
-        setHeroFormExpanded(true);
+        setHeroFormExpanded(heroAdvancedHasValues());
     };
 
     const bindTracking = () => {
@@ -869,6 +877,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const heroProgressDots = heroBookingForm
         ? Array.from(heroBookingForm.parentElement?.querySelectorAll('.hero-form-progress-dot') || [])
         : [];
+    const heroStepLabels = heroBookingForm
+        ? Array.from(heroBookingForm.parentElement?.querySelectorAll('.hero-form-step-label') || [])
+        : [];
     const heroProgressiveRequiredFields = heroBookingForm
         ? Array.from(heroBookingForm.querySelectorAll('[data-progressive-required="true"]'))
         : [];
@@ -879,6 +890,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         heroBookingForm.dataset.expanded = expanded ? 'true' : 'false';
+        heroAdvancedContainer.setAttribute('aria-hidden', expanded ? 'false' : 'true');
         heroProgressiveRequiredFields.forEach((field) => {
             if (expanded) {
                 field.setAttribute('required', 'required');
@@ -889,6 +901,18 @@ document.addEventListener('DOMContentLoaded', () => {
         heroProgressDots.forEach((dot, index) => {
             dot.classList.toggle('is-active', expanded ? index <= 1 : index === 0);
         });
+        heroStepLabels.forEach((label, index) => {
+            label.classList.toggle('is-active', expanded ? index === 1 : index === 0);
+        });
+        const bookingCard = heroBookingForm.closest('.booking-card');
+        if (bookingCard) {
+            bookingCard.classList.toggle('is-step-2', expanded);
+        }
+        if (heroBookingSubmit) {
+            heroBookingSubmit.textContent = expanded
+                ? heroBookingSubmitLabels.expanded
+                : heroBookingSubmitLabels.collapsed;
+        }
     };
 
     const isHeroFormExpanded = () => heroBookingForm?.dataset.expanded === 'true';
@@ -1089,7 +1113,38 @@ document.addEventListener('DOMContentLoaded', () => {
         heroBookingForm.addEventListener('submit', async (event) => {
             event.preventDefault();
 
+            const heroFormData = new FormData(heroBookingForm);
+            const initialName = String(heroFormData.get('hero-name') || '').trim();
+            const initialPhone = String(heroFormData.get('hero-phone') || '').trim();
+            const initialDate = String(heroFormData.get('hero-date') || '').trim();
+
             if (!isHeroFormExpanded()) {
+                const missingInitialFields = [];
+                if (!initialName) missingInitialFields.push('hero-name');
+                if (!initialPhone) missingInitialFields.push('hero-phone');
+                if (!initialDate) missingInitialFields.push('hero-date');
+
+                if (missingInitialFields.length) {
+                    trackFormError({
+                        formId: 'hero-booking-form',
+                        errorType: 'missing_required',
+                        errorMessage: messages.heroRequired,
+                        missingFields: missingInitialFields,
+                    });
+                    setFeedback(heroBookingFeedback, messages.heroRequired, 'error');
+                    return;
+                }
+
+                if (!isValidDate(initialDate)) {
+                    trackFormError({
+                        formId: 'hero-booking-form',
+                        errorType: 'invalid_date',
+                        errorMessage: messages.invalidDate,
+                    });
+                    setFeedback(heroBookingFeedback, messages.invalidDate, 'error');
+                    return;
+                }
+
                 heroFunnelState.step1Complete = true;
                 markHeroFunnelEvent('form_step1_complete', {
                     funnel_step: 'form_step1_complete',
@@ -1113,13 +1168,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            const formData = new FormData(heroBookingForm);
+            const formData = heroFormData;
             const service = String(formData.get('hero-service') || '').trim();
             const arrivalPoint = String(formData.get('hero-arrival') || '').trim();
-            const name = String(formData.get('hero-name') || '').trim();
+            const name = initialName;
             const email = String(formData.get('hero-email') || '').trim();
-            const phone = String(formData.get('hero-phone') || '').trim();
-            const date = String(formData.get('hero-date') || '').trim();
+            const phone = initialPhone;
+            const date = initialDate;
             const time = String(formData.get('hero-time') || '').trim();
             const route = String(formData.get('hero-route') || '').trim();
             const people = String(formData.get('hero-people') || '').trim();
@@ -1131,12 +1186,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const missingFields = [];
 
             if (!service) missingFields.push('hero-service');
-            if (!name) missingFields.push('hero-name');
-            if (!email) missingFields.push('hero-email');
             if (!route) missingFields.push('hero-route');
-            if (!phone) missingFields.push('hero-phone');
-            if (!date) missingFields.push('hero-date');
-            if (!time) missingFields.push('hero-time');
+            if (!email) missingFields.push('hero-email');
             if (requiresPeople && !people) missingFields.push('hero-people');
 
             if (missingFields.length) {
@@ -1377,7 +1428,7 @@ document.addEventListener('DOMContentLoaded', () => {
     bindFormOpenTracking(heroBookingForm, 'hero-booking-form', 'PUBLIC_HERO_WIDGET');
     bindFormOpenTracking(contactForm, 'contact-form', 'PUBLIC_CONTACT_FORM');
     bindDraftPersistence(contactForm, storageKeys.contactDraft, ['name', 'route', 'people', 'date']);
-    bindDraftPersistence(heroBookingForm, storageKeys.heroDraft, ['hero-name', 'hero-service', 'hero-arrival', 'hero-route', 'hero-people', 'hero-luggage', 'hero-date']);
+    bindDraftPersistence(heroBookingForm, storageKeys.heroDraft, ['hero-name', 'hero-phone', 'hero-service', 'hero-arrival', 'hero-route', 'hero-people', 'hero-luggage', 'hero-date', 'hero-email', 'hero-time', 'hero-notes']);
     prefillHeroForm();
     prefillContactForm();
     applyDateTimeConstraints();

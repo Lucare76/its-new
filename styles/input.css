@@ -1,0 +1,228 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { @apply scroll-smooth; }
+  body { @apply bg-marbleWhite text-gray-900 antialiased; }
+  body, main { overflow-x: hidden; }
+}
+
+@layer components {
+
+  /* ── NAVIGAZIONE ─────────────────────────────────────────── */
+  .nav-shell {
+    @apply bg-white/80 backdrop-blur border-b border-nightBlue/10 transition-shadow duration-300;
+  }
+  .nav-shell.is-scrolled {
+    @apply shadow-md shadow-nightBlue/10;
+  }
+  .nav-link {
+    @apply text-sm font-medium text-nightBlue/80 hover:text-nightBlue transition-colors duration-200;
+  }
+  .mobile-link {
+    @apply block rounded-2xl px-4 py-3 text-sm font-medium text-nightBlue hover:bg-nightBlue/5 transition-colors duration-200 min-h-[44px] touch-manipulation;
+  }
+
+  /* ── BOTTONI ─────────────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-nightBlue px-5 py-2.5
+           text-sm font-semibold text-white shadow-sm
+           hover:bg-nightBlue/90 active:scale-[0.98]
+           transition-all duration-200 cursor-pointer min-h-[44px] touch-manipulation;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-full border border-nightBlue/20
+           bg-white px-5 py-2.5 text-sm font-semibold text-nightBlue
+           hover:bg-nightBlue/5 active:scale-[0.98]
+           transition-all duration-200 cursor-pointer min-h-[44px] touch-manipulation;
+  }
+
+  /* ── SEZIONI ─────────────────────────────────────────────── */
+  .section-shell {
+    @apply py-12 md:py-16 lg:py-20;
+  }
+  .section-heading {
+    @apply mx-auto mb-10 max-w-3xl px-5 text-center md:mb-12 lg:px-8;
+  }
+  .section-heading h1,
+  .section-heading h2 {
+    @apply mt-3 text-3xl font-semibold tracking-tight text-nightBlue sm:text-4xl lg:text-5xl;
+  }
+  .section-heading p {
+    @apply mt-4 text-base leading-7 text-gray-600 sm:text-lg sm:leading-8;
+  }
+  .eyebrow {
+    @apply inline-block rounded-full bg-nightBlue/10 px-4 py-1.5
+           text-xs font-semibold uppercase tracking-[0.2em] text-nightBlue;
+  }
+
+  /* ── HERO ────────────────────────────────────────────────── */
+  .hero-section {
+    @apply relative min-h-screen overflow-hidden bg-nightBlue
+           flex items-center pt-20 pb-12 md:pt-24 md:pb-16;
+  }
+  .hero-media {
+    @apply absolute inset-0 z-0;
+  }
+  .hero-background-image {
+    @apply h-full w-full object-cover object-center opacity-40;
+  }
+  .hero-overlay {
+    @apply absolute inset-0 z-10
+           bg-gradient-to-br from-nightBlue/90 via-nightBlue/60 to-transparent;
+  }
+  .hero-glow {
+    @apply absolute z-10 h-96 w-96 rounded-full
+           opacity-20 blur-3xl pointer-events-none;
+  }
+  .hero-glow-right {
+    @apply right-0 top-1/4 bg-lemonYellow;
+  }
+  .hero-glow-left {
+    @apply -left-32 bottom-0 bg-blue-400;
+  }
+  .hero-copy-panel {
+    @apply relative z-20;
+  }
+  .hero-trust {
+    @apply space-y-2 text-sm text-blue-100;
+  }
+  .hero-trust li {
+    @apply flex items-start gap-2 before:mt-1.5 before:h-1.5 before:w-1.5
+           before:shrink-0 before:rounded-full before:bg-lemonYellow;
+  }
+
+  /* ── STAT CARD ───────────────────────────────────────────── */
+  .stat-card {
+    @apply rounded-2xl border border-white/10 p-5 text-center;
+  }
+  .stat-card dt {
+    @apply text-xs font-semibold uppercase tracking-widest text-blue-200;
+  }
+  .stat-card dd {
+    @apply mt-1 text-4xl font-bold;
+  }
+  .stat-card-dark {
+    @apply bg-white/10 text-white;
+  }
+  .stat-card-light {
+    @apply bg-white text-nightBlue border-nightBlue/10 shadow-card;
+  }
+
+  /* ── BOOKING CARD ────────────────────────────────────────── */
+  .booking-card {
+    @apply relative z-20 rounded-[2rem] bg-white p-5 shadow-2xl shadow-nightBlue/20
+           sm:p-7 lg:p-10;
+  }
+  .booking-card-hero {
+    @apply border border-nightBlue/10;
+  }
+  .booking-label {
+    @apply text-xs font-semibold uppercase tracking-[0.2em] text-nightBlue/50;
+  }
+  .booking-field {
+    @apply flex flex-col gap-1.5 text-sm font-medium text-nightBlue/80;
+  }
+  .booking-field input,
+  .booking-field select,
+  .booking-field textarea {
+    @apply w-full rounded-xl border border-nightBlue/20 bg-marbleWhite
+           px-4 py-3 text-gray-900 placeholder-gray-400
+           focus:border-nightBlue/50 focus:outline-none focus:ring-2
+           focus:ring-nightBlue/20 transition-colors duration-200;
+  }
+
+  /* ── FORM PROGRESSIVO ────────────────────────────────────── */
+  .hero-booking-advanced {
+    @apply hidden;
+  }
+  .hero-booking-progressive[data-expanded="true"] .hero-booking-advanced {
+    @apply block;
+  }
+  .hero-form-progress {
+    @apply mt-4 flex gap-2;
+  }
+  .hero-form-progress-dot {
+    @apply h-1.5 w-6 rounded-full bg-nightBlue/15 transition-all duration-300;
+  }
+  .hero-form-progress-dot.is-active {
+    @apply w-10 bg-nightBlue;
+  }
+
+  /* ── FORM FIELD (contatti) ───────────────────────────────── */
+  .form-field {
+    @apply flex flex-col gap-1.5 text-sm font-medium text-white/80;
+  }
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    @apply w-full rounded-xl border border-white/20 bg-white/10
+           px-4 py-3 text-white placeholder-white/40
+           focus:border-white/50 focus:outline-none focus:ring-2
+           focus:ring-white/20 transition-colors duration-200;
+  }
+
+  /* ── CONTACT CARD ────────────────────────────────────────── */
+  .contact-card {
+    @apply rounded-[2rem] bg-nightBlue p-6 shadow-2xl shadow-nightBlue/30 sm:p-8 lg:p-10;
+  }
+  .contact-info-list {
+    @apply mt-6 divide-y divide-nightBlue/10;
+  }
+  .contact-info-item {
+    @apply py-4 first:pt-0 last:pb-0;
+  }
+  .contact-info-label {
+    @apply block text-xs font-semibold uppercase tracking-[0.15em] text-gray-400 mb-1;
+  }
+  .contact-info-item a,
+  .contact-info-item p {
+    @apply text-base font-medium text-nightBlue;
+  }
+  .contact-info-item a {
+    @apply hover:text-nightBlue/70 transition-colors duration-200;
+  }
+
+  /* ── SCROLL TOP ──────────────────────────────────────────── */
+  .scroll-top-button {
+    @apply fixed bottom-5 right-5 z-50 flex h-11 w-11 items-center justify-center
+           rounded-full bg-nightBlue text-white shadow-lg
+           opacity-0 pointer-events-none transition-all duration-300
+           hover:bg-nightBlue/90;
+  }
+  .scroll-top-button.is-visible {
+    @apply opacity-100 pointer-events-auto;
+  }
+  .scroll-top-button svg {
+    @apply h-5 w-5;
+  }
+
+  /* ── FOOTER ──────────────────────────────────────────────── */
+  .site-footer {
+    @apply bg-nightBlue text-blue-100;
+  }
+  .footer-brand {
+    @apply text-lg font-semibold text-white mb-2;
+  }
+  .footer-text {
+    @apply text-sm text-blue-200 leading-relaxed;
+  }
+  .footer-title {
+    @apply mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-blue-300;
+  }
+  .footer-link {
+    @apply block text-sm text-blue-200 hover:text-white transition-colors duration-200 mb-1.5;
+  }
+  .footer-legal {
+    @apply border-t border-white/10 px-5 py-6 text-center text-xs
+           text-blue-300 not-italic leading-relaxed;
+  }
+}
+
+/* ── Fix mobile overflow h1 hero ─────────────────────────── */
+@media (max-width: 479px) {
+  #hero h1 span.whitespace-nowrap {
+    white-space: normal;
+  }
+}
