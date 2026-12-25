@@ -1288,6 +1288,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 heroBookingForm.reset();
                 setHeroFormExpanded(false);
                 clearDraft(storageKeys.heroDraft);
+                document.dispatchEvent(new CustomEvent('its:sent', { detail: { form: heroBookingForm, reference: booking.reference } }));
             } catch (error) {
                 trackFormError({
                     formId: 'hero-booking-form',
@@ -1394,6 +1395,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 contactForm.reset();
                 clearDraft(storageKeys.contactDraft);
                 prefillContactForm();
+                document.dispatchEvent(new CustomEvent('its:sent', { detail: { form: contactForm, reference: booking.reference } }));
             } catch (error) {
                 trackFormError({
                     formId: 'contact-form',
@@ -1420,7 +1422,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 currentObserver.unobserve(entry.target);
             });
         }, {
-            threshold: 0.12,
+            threshold: 0.01,
             rootMargin: '0px 0px -8% 0px',
         });
 

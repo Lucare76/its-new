@@ -371,3 +371,120 @@
 .its .ride .stop:nth-last-child(2)::after { display: none; }
 .its #site-nav .site-nav-logo { width: auto; max-width: none; height: 44px; margin: 0; }
 @media (max-width: 640px) { .its #site-nav .site-nav-logo { height: 36px; } }
+
+/* Mezzi disegnati (scripts/effects.js) */
+.its .glass { fill: #f5f7fa; }
+.its .tyre { fill: #13213c; }
+.its .rider { color: var(--blue); }
+@media (max-width: 1023px) {
+    .its .rider { top: -24px; left: -16px; width: 48px; height: 48px; transition: background-color 200ms var(--ease), color 200ms var(--ease); }
+    .its .rider-turn { inset: 10px 5px; }
+    .its .rider.at-sea { background: var(--blue); color: #fff; }
+    .its .at-sea .glass { fill: var(--blue); }
+    .its .stops.ride .stop { padding-left: 52px; }
+}
+
+/* Conferma della richiesta */
+.its .is-sent > :not(.sent) { display: none; }
+.its .sent { padding: 8px 0; color: var(--ink); outline: 0; }
+.its .contact-card + .sent { padding: 32px; border-radius: 16px; background: #fff; }
+.its .sent h3 { margin: 24px 0 0; font-size: 24px; line-height: 32px; font-weight: 600; }
+.its .sent > p { max-width: none; margin: 8px 0 24px !important; font-size: 16px; line-height: 24px; color: var(--ink-2); }
+.its .sent strong { font-weight: 600; color: var(--ink); white-space: nowrap; }
+.its .sent-sea { position: relative; height: 144px; border-radius: 12px; background: var(--sea); color: #fff; overflow: hidden; }
+.its .sent-sea > * { position: absolute; }
+.its .sent-line { left: 40px; right: 40px; top: 88px; height: 3px; background: repeating-linear-gradient(90deg, #fff 0 8px, transparent 8px 14px); animation: sent-line 2s cubic-bezier(0.45, 0, 0.25, 1) both; }
+.its .sent-from, .its .sent-to { top: 82px; width: 14px; height: 14px; border-radius: 50%; border: 3px solid #fff; background: var(--sea); }
+.its .sent-from { left: 32px; }
+.its .sent-to { right: 32px; animation: sent-to 360ms 1.900s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.its .sent-boat { left: 8px; right: 72px; top: 54px; height: 28px; transform: translateX(100%); animation: sent-boat 2s cubic-bezier(0.45, 0, 0.25, 1) both; }
+.its .sent-boat svg { display: block; margin-left: -64px; opacity: 1; }
+.its .sent-boat { left: 72px; right: 8px; }
+.its .sent-sea .glass { fill: var(--sea); }
+.its .sent-sea b { top: 104px; font-size: 14px; line-height: 20px; font-weight: 500; }
+.its .sent-sea b:nth-last-child(2) { left: 32px; }
+.its .sent-sea b:last-child { right: 32px; }
+@keyframes sent-line { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes sent-boat { from { transform: translateX(0); } to { transform: translateX(100%); } }
+@keyframes sent-to { from { transform: scale(0.6); } to { transform: none; background: var(--yellow); } }
+
+/* Totale dei prezzi */
+.its .total { max-width: 400px; margin: 32px 0 8px; }
+.its .total fieldset { margin: 0; padding: 0; border: 0; }
+.its .total legend { padding: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
+.its .total-pick { display: flex; gap: 8px; margin-top: 12px; }
+.its .total-pick label { position: relative; cursor: pointer; }
+.its .total-pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.its .total-pick span { display: grid; place-items: center; width: 56px; height: 48px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font-weight: 600; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
+.its .total-pick input:checked + span { background: var(--blue); border-color: var(--blue); color: #fff; }
+.its .total-pick input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 3px; }
+.its .total dl { margin: 20px 0 0; }
+.its .total dl div { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--line); }
+.its .total dt { font-size: 16px; line-height: 24px; color: var(--ink-2); }
+.its .total dd { margin: 0; font-size: 28px; line-height: 36px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.its .total .note { margin: 8px 0 0; font-size: 14px; line-height: 20px; color: var(--ink-2); }
+.its .prices tbody tr > * { transition: background-color 200ms var(--ease); }
+.its .prices tr.is-picked > * { background: #e6ecf6; }
+.its .prices tr.is-picked > :first-child { box-shadow: inset 3px 0 0 var(--blue); padding-left: 12px; }
+
+/* Autobus sulle linee */
+.its .bus-line { position: relative; }
+.its .bus-rider { position: absolute; z-index: 2; top: -16px; left: -16px; width: 32px; height: 32px; padding: 4px; border: 2px solid var(--blue); border-radius: 50%; background: #fff; color: var(--blue); pointer-events: none; will-change: transform; }
+.its .bus-rider svg { display: block; width: 100%; height: 100%; }
+.its .timetable.ride li::before { transition: background-color 150ms var(--ease), border-color 150ms var(--ease); border-color: #a9b7cc; }
+.its .timetable.ride li::after { border-color: #c3cddd; transition: border-color 150ms var(--ease); }
+.its .timetable.ride li.reached::before { border-color: var(--blue); background: var(--blue); }
+.its .timetable.ride li.reached:not(.here)::after { border-color: var(--blue); }
+.its .page .timetable.ride li { padding-left: 32px; }
+.its .timetable.ride li.here b { color: var(--blue); }
+
+/* Mappa del golfo (scripts/gulf.js) */
+.its .gulf-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 32px; }
+.its .gulf-map { display: none; }
+.its .gulf-map.live { display: block; }
+.its .gulf-map svg:not([class]) { display: block; width: 100%; height: auto; border-radius: 16px; background: var(--sea); }
+.its .gulf-map p { margin: 8px 0 0; font-size: 13px; line-height: 20px; color: var(--ink-2); }
+.its .gulf-map a { text-decoration: underline; }
+.its .gulf-land path { fill: #24526b; stroke: #3b6c86; stroke-width: 1; transition: fill 300ms var(--ease); }
+.its .gulf-land [data-land] { fill: #3b6c86; cursor: pointer; }
+.its .gulf-land [data-land]:hover { fill: #6f9bb1; }
+.its .gulf-land [data-land].is-on { fill: #e3edf3; }
+.its .gulf-road, .its .gulf-sea { fill: none; stroke: #fff; stroke-width: 4; stroke-linejoin: round; }
+.its .gulf-sea { stroke-dasharray: 10 7; }
+.its .gulf-stop { fill: var(--sea); stroke: #fff; stroke-width: 3; }
+.its .gulf-end { fill: var(--sea); stroke: #fff; stroke-width: 3; transition: fill 200ms var(--ease); }
+.its .gulf-end.arrived { fill: var(--yellow); stroke: var(--sea); }
+.its .gulf-names text { fill: #e3edf3; font-size: 17px; font-weight: 500; paint-order: stroke; stroke: var(--sea); stroke-width: 4px; stroke-linejoin: round; }
+.its .gulf-places text { font-size: 22px; font-weight: 600; cursor: pointer; }
+.its .gulf-places .is-on { fill: #fff; }
+.its .gulf-rider { color: #fff; }
+.its .gulf-rider > g { transform: scaleX(var(--face, 1)); transition: transform 150ms var(--ease); }
+.its .gulf-rider svg { overflow: visible; transition: opacity 200ms var(--ease); }
+.its .gulf-rider.at-sea .rider-car { opacity: 0; }
+.its .gulf-rider.at-sea .rider-boat { opacity: 1; }
+.its .gulf-rider .glass { fill: var(--sea); }
+.its .gulf-rider .tyre { fill: #fff; stroke: var(--sea); stroke-width: 2; }
+.its .places { margin: 0; padding: 0; list-style: none; }
+.its .places li { padding: 20px 0; border-top: 1px solid var(--line); }
+.its .places li:last-child { border-bottom: 1px solid var(--line); }
+.its .places h3 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; }
+.its .places .copy { margin: 4px 0 0; }
+.its .places.live li { padding: 0; }
+.its .places.live button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; text-align: left; font-weight: 600; color: var(--ink-2); transition: color 150ms var(--ease); }
+.its .places.live button::before { content: ''; flex: none; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #a9b7cc; }
+.its .places.live button:hover, .its .places.live .is-on button { color: var(--ink); }
+.its .places.live .is-on button::before { border-color: var(--blue); background: var(--yellow); }
+.its .places.live li > :not(h3) { display: none; }
+.its .places.live .is-on > .copy { display: block; margin: 0 0 0 26px; }
+.its .places.live .is-on > .text-link { display: inline-flex; margin: 4px 0 16px 26px; }
+@media (min-width: 1024px) { .its .gulf-grid { grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; align-items: start; } }
+@media (max-width: 640px) {
+    .its .gulf-names text { font-size: 28px; stroke-width: 6px; }
+    .its .gulf-places text { font-size: 34px; }
+    .its .gulf-rider > g { transform: scale(calc(var(--face, 1) * 1.7), 1.7); }
+    .its .gulf-road, .its .gulf-sea { stroke-width: 6; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .its .sent-sea *, .its .gulf-rider > g { animation: none; transition: none; }
+    .its .sent-to { background: var(--yellow); }
+}
