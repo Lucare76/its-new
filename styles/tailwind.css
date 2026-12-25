@@ -1141,3 +1141,135 @@
         }
     }
 }
+
+/* Regole che esistevano solo in generated.css, riportate nel sorgente */
+@layer components {
+    .hero-main-grid { align-items: center; }
+    .landing-hero-grid { align-items: center; }
+    .hero-lead { max-width: 36rem; }
+    .hero-actions { align-items: stretch; }
+    .hero-conversion-badges, .trust-strip-badges { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .hero-conversion-badge, .trust-strip-badge { display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.08); padding: 0.6rem 1rem; font-size: 0.8rem; line-height: 1.2; font-weight: 600; color: #fff; }
+    .hero-micro-trust { max-width: 32rem; font-size: 0.95rem; line-height: 1.6; font-weight: 600; color: rgba(250, 204, 21, 0.96); }
+    .booking-intro { max-width: 28rem; font-size: 0.95rem; line-height: 1.7; color: rgba(75, 85, 99, 0.96); }
+    .landing-cta-card { border-color: rgba(255, 255, 255, 0.22); background-color: rgba(255, 255, 255, 0.94); }
+    .landing-cta-points { display: grid; gap: 0.85rem; }
+    .landing-cta-points p { border-radius: 1rem; background: rgba(30, 58, 138, 0.05); padding: 0.95rem 1rem; font-size: 0.92rem; line-height: 1.55; color: rgba(51, 65, 85, 0.96); }
+    .booking-reassurance { border-radius: 1rem; background: rgba(30, 58, 138, 0.06); padding: 0.9rem 1rem; font-size: 0.9rem; line-height: 1.5; font-weight: 600; color: rgba(30, 58, 138, 0.92); }
+    .hero-booking-advanced { display: none; border-top: 1px solid rgba(30, 58, 138, 0.1); padding-top: 1rem; }
+    .hero-booking-progressive[data-expanded='true'] .hero-booking-advanced { display: block; }
+    .hero-form-progress { margin-top: 1.25rem; display: flex; gap: 0.5rem; }
+    .hero-form-steps { margin-top: 0.8rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .hero-form-step-label { display: inline-flex; align-items: center; border-radius: 9999px; background: rgba(148, 163, 184, 0.12); padding: 0.45rem 0.8rem; font-size: 0.78rem; line-height: 1.2; font-weight: 600; color: rgba(100, 116, 139, 0.95); transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease; }
+    .hero-form-step-label.is-active { background: rgba(30, 58, 138, 0.08); color: rgba(30, 58, 138, 0.95); }
+    .hero-form-progress-dot { height: 0.45rem; width: 0.45rem; border-radius: 9999px; background: rgba(148, 163, 184, 0.45); transition: transform 0.2s ease, background-color 0.2s ease; }
+    .hero-form-progress-dot.is-active { transform: scale(1.15); background: rgba(30, 58, 138, 0.96); }
+    .trust-strip-section { position: relative; z-index: 2; margin-top: -2.5rem; padding: 0 1.5rem; }
+    .trust-strip-section > div { border-radius: 1.75rem; border: 1px solid rgba(30, 58, 138, 0.08); background: rgba(255, 255, 255, 0.95); box-shadow: 0 22px 48px rgba(15, 23, 42, 0.08); }
+    .trust-strip-copy { max-width: 34rem; font-size: 1rem; line-height: 1.6; font-weight: 600; color: rgba(30, 41, 59, 0.92); }
+    .trust-strip-badge { border-color: rgba(30, 58, 138, 0.12); background: rgba(30, 58, 138, 0.05); color: rgba(30, 58, 138, 0.96); }
+    .card-icon { display: inline-flex; height: 3rem; width: 3rem; align-items: center; justify-content: center; border-radius: 1rem; background: rgba(30, 58, 138, 0.08); color: rgba(30, 58, 138, 0.96); }
+    .card-icon svg { height: 1.35rem; width: 1.35rem; }
+    .process-step-card .card-icon, .service-card .card-icon { margin-bottom: 1rem; }
+    .testimonial-card { padding-top: 1.5rem; }
+    .testimonial-kicker { margin-bottom: 0.9rem; font-size: 0.76rem; line-height: 1rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(30, 58, 138, 0.78); }
+    .booking-card.is-step-2 { box-shadow: 0 30px 88px rgba(15, 23, 42, 0.28); }
+    .hero-booking-progressive.is-expanding .hero-booking-initial { opacity: 0.88; }
+    .hero-booking-advanced.is-highlighted { border-top-color: rgba(250, 204, 21, 0.65); }
+    .hero-booking-advanced.is-highlighted .booking-field:first-child select, .hero-booking-advanced.is-highlighted .booking-field:first-child input { box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.18); }
+@media (max-width: 767px) {
+        .hero-section { min-height: auto; }
+        .hero-main-grid { gap: 1.75rem; padding-bottom: 4.5rem; }
+        .landing-hero-grid { gap: 1.75rem; padding-bottom: 4.5rem; }
+        .hero-copy-panel h1 { font-size: 2.35rem; line-height: 1.05; }
+        body { padding-bottom: 5.6rem; }
+        .hero-copy-panel .btn-primary, .hero-copy-panel .btn-secondary, .booking-card .btn-primary, .booking-card .btn-secondary { min-height: 3.5rem; }
+        .cta-actions-equal .btn-primary, .cta-actions-equal .btn-secondary, .cta-actions-equal .btn-whatsapp, .homepage-inline-cta .btn-primary, .homepage-inline-cta .btn-secondary, .homepage-inline-cta .btn-whatsapp { width: 100%; max-width: none; }
+        .trust-strip-section { margin-top: -1.5rem; padding: 0 1rem; }
+        .whatsapp-float { left: 1rem; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); width: auto; height: 3.5rem; justify-content: center; gap: 0.7rem; border-radius: 9999px; padding: 0 1.15rem; }
+        .whatsapp-float span { display: inline; }
+}
+@media (max-width: 389px) {
+        .hero-copy-panel h1 { max-width: 11ch; font-size: 2rem; line-height: 1.02; }
+        .hero-lead, .hero-micro-trust, .trust-strip-copy, .booking-intro { font-size: 0.92rem; line-height: 1.55; }
+        .hero-conversion-badge, .trust-strip-badge, .hero-form-step-label { font-size: 0.74rem; }
+}
+@media (min-width: 768px) {
+        .whatsapp-float { right: calc(1.5rem + env(safe-area-inset-right, 0px)); left: auto; width: 3.5rem; justify-content: center; padding: 0; }
+        .whatsapp-float span { display: none; }
+}
+}
+
+@media (max-width: 768px) {
+        .fleet-grid .fleet-card .fleet-image-shell { height: 240px; }
+}
+@media (max-width: 480px) {
+        .fleet-grid .fleet-card .fleet-image-shell { height: 220px; }
+}
+@media (max-width: 640px) {
+        .hero-section h1 span.whitespace-nowrap { white-space: normal; }
+}
+#site-nav > div { padding-top: 0.4rem; padding-bottom: 0.4rem; }
+#site-nav img[alt="I.T.S. Ischia Transfer Service"] { height: 16rem; width: auto; max-width: 26rem; display: block; mix-blend-mode: multiply; margin-top: -5rem; margin-bottom: -7rem; }
+@media (max-width: 640px) {
+        #site-nav img[alt="I.T.S. Ischia Transfer Service"] { height: 10rem; max-width: 18rem; margin-top: -2.75rem; margin-bottom: -4.25rem; }
+}
+
+html, body { overflow-x: hidden; max-width: 100%; }
+.nav-shell { margin-top: 1.75rem; }
+@media (max-width: 768px) {
+    .nav-shell { margin: 0.75rem 0.75rem 0; }
+    #site-nav > div { padding-left: 0.75rem; padding-right: 0.75rem; }
+}
+
+/* Correzioni di layout */
+@layer components {
+    .section-heading h1 {
+        @apply mt-6 text-3xl font-semibold tracking-tight text-nightBlue sm:text-5xl;
+    }
+
+    .process-step-card h3 {
+        @apply mt-2 text-xl font-semibold text-nightBlue;
+    }
+
+    .process-step-card strong {
+        @apply block text-sm font-semibold text-gray-600;
+    }
+
+    .process-step-card p {
+        @apply mt-3 text-base leading-7 text-gray-600;
+    }
+
+    .scroll-top-button {
+        @apply fixed z-40 inline-flex h-11 w-11 items-center justify-center rounded-full bg-nightBlue text-white;
+        right: 1.75rem;
+        bottom: 6rem;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+    }
+
+    .scroll-top-button.is-visible {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .scroll-top-button svg {
+        @apply h-5 w-5;
+    }
+}
+
+/* Il menu parte 1.75rem sotto il bordo: il contenuto hero deve partire dopo */
+.hero-section { padding-top: calc(var(--hero-safe-offset) + 2.5rem + env(safe-area-inset-top, 0px)); }
+.trust-strip-section + .section-shell { padding-top: 5rem; }
+
+@media (max-width: 768px) {
+    .fleet-grid .fleet-card { grid-template-rows: auto 1fr; }
+}
+
+/* Mobile: pulsante WhatsApp rotondo a destra, senza etichetta che esce dal cerchio */
+@media (max-width: 767px) {
+    .whatsapp-float { left: auto; padding: 0; gap: 0; }
+    .whatsapp-float span { display: none; }
+    .scroll-top-button { right: 1.1rem; bottom: 5rem; }
+}

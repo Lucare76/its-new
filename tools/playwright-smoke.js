@@ -43,8 +43,8 @@ async function run() {
         headingText: 'Transfer Napoli',
       },
       {
-        path: '/transfer-napoli-aeroporto.html',
-        headingText: 'Transfer Napoli aeroporto Ischia',
+        path: '/transfer-aeroporto-napoli-ischia.html',
+        headingText: 'Transfer Aeroporto Napoli Ischia',
       },
       {
         path: '/en/transfer-naples-train-station-ischia.html',

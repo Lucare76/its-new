@@ -539,7 +539,7 @@ document.addEventListener('DOMContentLoaded', () => {
             'en-index': 'Naples -> Ischia',
             'transfer-stazione-napoli-ischia.html': 'Napoli Stazione -> Ischia Hotel',
             'transfer-naples-train-station-ischia.html': 'Naples Station -> Ischia Hotel',
-            'transfer-napoli-aeroporto.html': 'Napoli Aeroporto -> Ischia',
+            'transfer-aeroporto-napoli-ischia.html': 'Napoli Aeroporto -> Ischia',
             'transfer-porto-ischia-hotel.html': 'Porto Ischia -> Hotel',
             'transfer-naples-airport-port.html': 'Naples Airport -> Naples Port',
         };
@@ -590,7 +590,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const draft = readDraft(storageKeys.contactDraft);
         const defaults = {
             name: draft.name || '',
-            route: params.get('route') || inferRouteFromPage(),
+            route: params.get('route') || draft.route || '',
             people: draft.people || params.get('people') || '2',
             date: draft.date || params.get('date') || '',
             time: params.get('time') || '',
@@ -748,6 +748,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const people = normalizePeopleForEmail((details.match(/(?:Passeggeri|Passengers):\s*([^|]+)/i) || [])[1]?.trim() || 'n/a');
         const notes = (details.match(/(?:Note|Notes):\s*([^|]+)/i) || [])[1]?.trim() || '';
 
+        const luggage = (details.match(/(?:Bagagli|Luggage):\s*([^|]+)/i) || [])[1]?.trim() || '';
+
         await emailjs.send('service_436gahf', 'template_wmuj1zo', {
             reference,
             name: payload.name,
@@ -758,7 +760,7 @@ document.addEventListener('DOMContentLoaded', () => {
             date: formatBookingDateForEmail(payload.date),
             time: payload.time || fallbackText,
             people,
-            details: notes,
+            details: [luggage ? `Bagagli: ${luggage}` : '', notes].filter(Boolean).join(' | '),
         });
 
         return { reference };
@@ -937,7 +939,9 @@ document.addEventListener('DOMContentLoaded', () => {
             return false;
         }
 
-        return Array.from(heroAdvancedContainer.querySelectorAll('input, select, textarea')).some((field) => String(field.value || '').trim());
+        return Array.from(heroAdvancedContainer.querySelectorAll('input, select, textarea')).some((field) => (
+            String(field.value || '').trim() && !field.selectedOptions?.[0]?.defaultSelected
+        ));
     };
 
     const scrollHeroAdvancedIntoView = () => {
@@ -1433,6 +1437,14 @@ document.addEventListener('DOMContentLoaded', () => {
     prefillContactForm();
     applyDateTimeConstraints();
     renderCookieBanner();
+    document.querySelectorAll('[data-cookie-reset]').forEach((button) => {
+        button.addEventListener('click', () => {
+            safeLocalStorage.remove(storageKeys.cookieConsent);
+            hideCookieBanner();
+            clearAnalyticsStorage();
+            renderCookieBanner();
+        });
+    });
     createWhatsAppFloat();
     bindTracking();
     syncHeroOffset();

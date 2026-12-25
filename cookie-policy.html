@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <title>Cookie Policy | Ischia Transfer Service</title>
   <meta name="description" content="Cookie Policy di Ischia Transfer Service: informazioni chiare su cookie, sessionStorage, tracciamento base eventi, WhatsApp e diritti dell'utente.">
   <meta name="robots" content="index,follow">
@@ -14,19 +14,48 @@
   <meta property="og:title" content="Cookie Policy | Ischia Transfer Service">
   <meta property="og:description" content="Informazioni su cookie e strumenti simili utilizzati nel sito.">
   <meta property="og:image" content="assets/ischia-bg.jpg">
-  <link href="styles/generated.css?v=20260321b" rel="stylesheet">
+  <link href="styles/generated.css?v=20270106" rel="stylesheet">
+    <link href="styles/site.css?v=20270106" rel="stylesheet">
 </head>
-<body class="bg-marbleWhite text-gray-900">
+<body class="its">
   <header class="fixed inset-x-0 top-0 z-50">
-    <nav id="site-nav" class="nav-shell">
-      <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
-        <a href="index.html" class="flex items-center gap-3 text-nightBlue"><img src="assets/logo.png" alt="I.T.S. Ischia Transfer Service" class="h-10 w-auto"></a>
-        <div class="hidden items-center gap-6 lg:flex"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="contatti.html">Contatti</a><a class="nav-link" href="en/cookie-policy.html">EN</a></div>
-      </div>
-    </nav>
-  </header>
+        <nav id="site-nav" class="nav-shell">
+            <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
+                <a href="index.html" class="flex items-center gap-3">
+                    <img src="assets/logo-nav-lossless.png?v=20261026a" alt="I.T.S. Ischia Transfer Service" class="site-nav-logo" width="311" height="129">
+                </a>
+                <button id="menu-toggle" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-nightBlue/15 bg-white/80 text-nightBlue shadow-sm backdrop-blur lg:hidden" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Apri menu">
+                    <span class="sr-only">Apri menu</span>
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+                    </svg>
+                </button>
+                <div class="hidden items-center gap-6 lg:flex">
+                    <a class="nav-link" href="index.html#servizi">Servizi</a>
+                    <a class="nav-link" href="transfer-aeroporto-napoli-ischia.html">Dall'aeroporto</a>
+                    <a class="nav-link" href="escursioni.html">Escursioni</a>
+                    <a class="nav-link" href="linee-bus.html">Linee bus</a>
+                    <a class="nav-link" href="contatti.html">Contatti</a>
+                    <a class="nav-link" href="en/cookie-policy.html" hreflang="en">EN</a>
+                    <a class="btn-primary" href="contatti.html">Richiedi preventivo</a>
+                </div>
+            </div>
+            <div id="mobile-menu" class="mx-6 hidden p-4 lg:hidden">
+                <div class="flex flex-col gap-2">
+                    <a class="mobile-link" href="index.html#servizi">Servizi</a>
+                    <a class="mobile-link" href="transfer-aeroporto-napoli-ischia.html">Dall'aeroporto</a>
+                    <a class="mobile-link" href="escursioni.html">Escursioni</a>
+                    <a class="mobile-link" href="linee-bus.html">Linee bus</a>
+                    <a class="mobile-link" href="contatti.html">Contatti</a>
+                    <a class="mobile-link" href="https://wa.me/390813331053" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                    <a class="mobile-link" href="en/cookie-policy.html" hreflang="en">English version</a>
+                    <a class="btn-primary mt-2 justify-center" href="contatti.html">Richiedi preventivo</a>
+                </div>
+            </div>
+        </nav>
+    </header>
 
-  <main class="pt-32 pb-20">
+  <main class="page">
     <section class="section-shell pt-10">
       <div class="section-heading">
         <span class="eyebrow">Cookie Policy</span>
@@ -44,7 +73,7 @@
           <h2>Tipi di strumenti utilizzati</h2>
           <p><strong>Cookie tecnici o strumenti necessari.</strong> Servono al corretto funzionamento del sito e delle sue funzionalità essenziali, come l'invio di richieste e la sicurezza di base.</p>
           <p class="mt-3"><strong>Strumenti di analisi di base.</strong> Il sito registra eventi essenziali, come click su CTA, aperture modulo, invii dei form e click verso WhatsApp, insieme a parametri UTM e dati tecnici minimi sul dispositivo o sulla pagina visitata.</p>
-          <p class="mt-3"><strong>Servizi di terze parti.</strong> Il sito include collegamenti o risorse esterne, ad esempio WhatsApp per il contatto diretto, EmailJS per l'invio di richieste da pagine statiche, Google Fonts per i font web e jsDelivr per il caricamento di librerie. Questi soggetti possono trattare dati tecnici di connessione secondo le loro informative.</p>
+          <p class="mt-3"><strong>Servizi di terze parti.</strong> Il sito include collegamenti o risorse esterne, ad esempio WhatsApp per il contatto diretto, EmailJS per l'invio di richieste da pagine statiche e jsDelivr per il caricamento di librerie. Questi soggetti possono trattare dati tecnici di connessione secondo le loro informative.</p>
         </article>
 
         <article class="service-card">
@@ -89,33 +118,41 @@
           <p><strong>Nome azienda:</strong> Ischia Transfer Service S.r.l.</p>
           <p><strong>Email:</strong> info@ischiatransferservice.it</p>
           <p><strong>Sede:</strong> Via Cilento, 14/C – 80070 Ischia (NA)</p>
-          <p class="mt-3">Questa Cookie Policy dovrebbe essere letta insieme alla Privacy Policy del sito, che descrive in modo più ampio il trattamento dei dati personali raccolti tramite moduli, email e contatti operativi.</p>
+          <p class="mt-3">Questa Cookie Policy va letta insieme all'<a href="privacy.html">informativa privacy</a>, che descrive in modo più ampio il trattamento dei dati personali raccolti tramite moduli, email e contatti operativi.</p>
         </article>
       </div>
     </section>
   </main>
 
   <footer id="footer" class="site-footer">
-    <div class="mx-auto grid max-w-7xl gap-8 px-6 py-12 lg:grid-cols-[1.2fr_1fr_1fr] lg:px-8">
-      <div>
-        <p class="footer-brand">I.T.S. Ischia Transfer Service</p>
-        <p class="footer-text">Pagina informativa dedicata a cookie, strumenti simili e tracciamenti tecnici di base utilizzati dal sito.</p>
-      </div>
-      <div>
-        <p class="footer-title">Contatti</p>
-        <a class="footer-link" href="contatti.html">Contatti</a>
-        <a class="footer-link" href="https://wa.me/390813331053" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-      </div>
-      <div>
-        <p class="footer-title">Documenti</p>
-        <a class="footer-link" href="cookie-policy.html">Cookie Policy</a>
-        <a class="footer-link" href="en/cookie-policy.html">English version</a>
-      </div>
-    </div>
-    <address class="footer-legal" tabindex="0" itemscope itemtype="https://schema.org/LocalBusiness"><strong itemprop="name">ISCHIA TRANSFER SERVICE S.r.l.</strong><span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="streetAddress">Via Cilento, 14/C</span> – <span itemprop="postalCode">80070</span> <span itemprop="addressLocality">Ischia</span> (<span itemprop="addressRegion">NA</span>)</span> – Tel. <span itemprop="telephone">0813331053</span> – Fax 0813331053 – C.F. / P.IVA <span itemprop="vatID">05931311210</span> – Registro Imprese CCIAA n. T65085267 – Capitale sociale versato: Euro 10.000,00</address>
-  </footer>
+        <div class="mx-auto grid max-w-7xl gap-8 px-6 py-12 lg:grid-cols-[1.2fr,1fr,1fr] lg:px-8">
+            <div>
+                <p class="footer-brand">I.T.S. Ischia Transfer Service</p>
+                <p class="footer-text">Transfer privati e collettivi dal 2006 tra Capodichino, Napoli Centrale, Beverello e hotel a Ischia, con indicazioni pratiche prima dell'arrivo.</p>
+            </div>
+            <div>
+                <p class="footer-title">Contatti</p>
+                <a class="footer-link" href="https://wa.me/390813331053" target="_blank" rel="noopener noreferrer">WhatsApp prenotazioni: +39 081 333 1053</a>
+                <a class="footer-link" href="tel:+390813331053">Telefono ufficio: +39 081 3331053</a>
+                <a class="footer-link" href="mailto:info@ischiatransferservice.it">info@ischiatransferservice.it</a>
+            </div>
+            <div>
+                <p class="footer-title">Link utili</p>
+                <a class="footer-link" href="contatti.html">Verifica disponibilità<br><span class="text-xs">Tratta, bagagli e destinazione finale</span></a>
+                <a class="footer-link" href="transfer-aeroporto-napoli-ischia.html">Transfer aeroporto Napoli Ischia<br><span class="text-xs">Capodichino, porto e hotel coordinati</span></a>
+                <a class="footer-link" href="transfer-ischia.html">Transfer locali a Ischia<br><span class="text-xs">Porto, hotel e spostamenti sull'isola</span></a>
+                <a class="footer-link" href="linee-bus.html">Linee bus per Ischia</a>
+                <a class="footer-link" href="transfer-gruppi-ischia.html">Transfer gruppi Ischia<br><span class="text-xs">Minivan, bus e logistica dedicata</span></a>
+                <a class="footer-link" href="privacy.html">Privacy</a>
+                <a class="footer-link" href="cookie-policy.html">Cookie Policy</a>
+                <a class="footer-link" href="ops.html">Area Riservata</a>
+                <a class="footer-link" href="en/cookie-policy.html">English version</a>
+            </div>
+        </div>
+        <address class="footer-legal" tabindex="0" itemscope itemtype="https://schema.org/LocalBusiness"><strong itemprop="name">ISCHIA TRANSFER SERVICE S.r.l.</strong><span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="streetAddress">Via Cilento, 14/C</span> – <span itemprop="postalCode">80070</span> <span itemprop="addressLocality">Ischia</span> (<span itemprop="addressRegion">NA</span>)</span> – Tel. <span itemprop="telephone">0813331053</span> – Fax 0813331053 – C.F. / P.IVA <span itemprop="vatID">05931311210</span> – Registro Imprese CCIAA n. T65085267 – Capitale sociale versato: Euro 10.000,00</address>
+    </footer>
 
-  <script src="scripts/main.min.js"></script>
+  <script src="scripts/main.min.js?v=20261231"></script>
 </body>
 </html>
 

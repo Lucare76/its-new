@@ -152,19 +152,6 @@
       var notes = getLocalizedField(item, 'notes', lang);
       var description = getLocalizedField(item, 'description', lang);
       var richContent = buildRichContent(item, lang);
-      var departuresLabel = lang === 'en'
-        ? ((item.days || []).length + ' departures/week')
-        : ((item.days || []).length + ' partenze/settimana');
-      var experienceLabel = item.detailsHtml
-        ? (lang === 'en' ? 'Curated details' : 'Scheda completa')
-        : (lang === 'en' ? 'Quick overview' : 'Panoramica rapida');
-      var miniMeta = '<div class="exc-mini-meta">' +
-        '<span class="exc-mini-pill">' + departuresLabel + '</span>' +
-        '<span class="exc-mini-pill">' + experienceLabel + '</span>' +
-      '</div>';
-      var badges = (item.days || []).map(function (d) {
-        return '<span class="exc-day-badge">' + (dayMap ? (dayMap[d] || d) : d) + '</span>';
-      }).join('');
       var priceStr = item.priceNote ? item.priceNote : (item.price ? '\u20AC' + Number(item.price).toFixed(0) : '');
       var includesLabel = lang === 'en' ? 'Included' : 'Incluso';
       var teaserHtml = description
@@ -180,21 +167,17 @@
         : 'Ciao, vorrei prenotare l\'escursione: ' + name + ' (' + daysList + ')' + (priceStr ? ' - ' + priceStr : '');
       var waUrl = 'https://wa.me/390813331053?text=' + encodeURIComponent(waText);
       var btnLabel = lang === 'en' ? 'Book on WhatsApp' : 'Prenota su WhatsApp';
-      var discoverLabel = lang === 'en' ? 'Open details' : 'Apri dettagli';
+      var discoverLabel = lang === 'en' ? 'Details' : 'Dettagli';
 
       return '<article class="service-card exc-card flex flex-col">' +
         '<button type="button" class="exc-toggle" aria-expanded="false">' +
-          '<div class="exc-toggle-top">' +
-            '<div class="mb-2">' + badges + '</div>' +
-            '<span class="exc-discover">' + discoverLabel + '</span>' +
-          '</div>' +
           '<div class="exc-toggle-main">' +
             '<div class="exc-heading-wrap">' +
-              '<h3 class="mt-0">' + name + '</h3>' +
-              miniMeta +
+              '<h3>' + name + '</h3>' +
+              '<p class="exc-days">' + daysList + '</p>' +
               teaserHtml +
+              '<span class="exc-discover">' + discoverLabel + '</span>' +
             '</div>' +
-            '<span class="exc-chevron" aria-hidden="true"></span>' +
           '</div>' +
         '</button>' +
         '<div class="exc-panel">' +
@@ -206,7 +189,7 @@
         '</div>' +
         '<div class="mt-auto pt-4 flex items-center justify-between gap-4 exc-card-footer">' +
           '<span class="exc-price">' + priceStr + '</span>' +
-          '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-whatsapp" style="font-size:0.8rem;padding:8px 14px;">' + btnLabel + '</a>' +
+          '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-whatsapp">' + btnLabel + '</a>' +
         '</div>' +
         '</article>';
     }).join('');
