@@ -488,3 +488,24 @@
     .its .sent-sea *, .its .gulf-rider > g { animation: none; transition: none; }
     .its .sent-to { background: var(--yellow); }
 }
+
+/* Mare vivo (scripts/sea.js) */
+.its .hero-media canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* I mezzi entrano in scena */
+.its #flotta .fleet-image { transition: clip-path 900ms var(--ease), transform 900ms var(--ease); clip-path: inset(0 0 0 0 round 14px); }
+.its #flotta .fleet-image.parked { clip-path: inset(0 0 0 92% round 14px); transform: translateX(48px); }
+
+/* Passaggio fra le pagine: menu e foto del Castello restano fermi, cambia solo il contenuto */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+@media (prefers-reduced-motion: no-preference) {
+    .its #site-nav { view-transition-name: menu; }
+    .its .hero-media { view-transition-name: castello; }
+    ::view-transition-old(root) { animation: page-out 160ms ease-in both; }
+    ::view-transition-new(root) { animation: page-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    ::view-transition-group(menu), ::view-transition-group(castello) { animation-duration: 360ms; }
+    ::view-transition-group(menu) { z-index: 2; }
+}
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; transform: translateY(16px); } }

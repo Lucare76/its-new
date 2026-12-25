@@ -165,4 +165,22 @@
             wake();
         });
     }
+
+    // 4. I mezzi entrano in scena uno dopo l'altro quando si arriva alle loro foto.
+    const fleet = Array.from(document.querySelectorAll('#flotta .fleet-image'));
+    if (fleet.length && !calm.matches && 'IntersectionObserver' in window) {
+        const garage = new IntersectionObserver((entries) => {
+            entries.filter((entry) => entry.isIntersecting).forEach((entry, index) => {
+                entry.target.style.transitionDelay = `${index * 140}ms`;
+                entry.target.classList.remove('parked');
+                garage.unobserve(entry.target);
+            });
+        }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+        fleet.forEach((image) => {
+            const article = image.closest('article');
+            if (article.getBoundingClientRect().top < window.innerHeight) return;
+            image.classList.add('parked');
+            garage.observe(image);
+        });
+    }
 })();
