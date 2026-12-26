@@ -636,6 +636,16 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
+    // Collettivo o privato: il prezzo cambia, quindi l'ufficio lo legge in testa alle note.
+    const withMode = (mode, notes) => {
+        const text = {
+            shared: 'Transfer collettivo',
+            private: 'Transfer privato',
+            advise: 'Collettivo o privato: da decidere',
+        }[mode];
+        return [text, notes].filter(Boolean).join('. ');
+    };
+
     const updateHeroRoute = () => {
         const en = language === 'en';
         const code = heroBookingForm.querySelector('[name="hero-service"]')?.selectedOptions[0]?.dataset.code || '';
@@ -645,6 +655,14 @@ document.addEventListener('DOMContentLoaded', () => {
             tripBox.hidden = code === 'other';
             if (tripBox.hidden) {
                 tripBox.querySelector('[value="arrival"]').checked = true;
+            }
+        }
+        // Solo da aeroporto e stazione si sceglie tra collettivo e privato.
+        const modeBox = heroBookingForm.querySelector('.mode');
+        if (modeBox) {
+            modeBox.hidden = code !== 'airport' && code !== 'station';
+            if (modeBox.hidden) {
+                modeBox.querySelector('[value="advise"]').checked = true;
             }
         }
         const trip = heroTrip();
@@ -1335,7 +1353,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const returnDate = String(formData.get('hero-return-date') || '').trim();
             const returnTime = String(formData.get('hero-return-time') || '').trim();
             const luggage = String(formData.get('hero-luggage') || '').trim();
-            const notes = String(formData.get('hero-notes') || '').trim();
+            const hasMode = ['airport', 'station'].includes(serviceOption?.dataset.code);
+            const notes = withMode(hasMode ? formData.get('hero-mode') : '', String(formData.get('hero-notes') || '').trim());
             const website = String(formData.get('website') || '').trim();
             const heroPeopleField = heroBookingForm.querySelector('[name="hero-people"]');
             const requiresPeople = Boolean(heroPeopleField);
@@ -1495,7 +1514,7 @@ document.addEventListener('DOMContentLoaded', () => {
             };
 
             const people = String(formData.get('people') || '').trim();
-            const notes = String(formData.get('details') || '').trim();
+            const notes = withMode(formData.get('mode'), String(formData.get('details') || '').trim());
             const peopleField = contactForm.querySelector('[name="people"]');
             const requiresPeople = Boolean(peopleField);
             const missingFields = [];

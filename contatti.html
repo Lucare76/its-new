@@ -14,8 +14,8 @@
   <meta property="og:title" content="Contatti e Assistenza | Ischia Transfer Service">
   <meta property="og:description" content="Siamo sempre a tua disposizione! Contattaci per prenotare un transfer sicuro, ricevere assistenza o richiedere informazioni. Risposta rapida e massima affidabilità.">
   <meta property="og:image" content="https://www.ischiatransferservice.it/assets/ischia-bg.jpg">
-  <link href="styles/generated.css?v=20270125" rel="stylesheet">
-    <link href="styles/site.css?v=20270125" rel="stylesheet">
+  <link href="styles/generated.css?v=20270126" rel="stylesheet">
+    <link href="styles/site.css?v=20270126" rel="stylesheet">
 </head>
 <body class="its">
   <header class="fixed inset-x-0 top-0 z-50">
@@ -85,9 +85,10 @@
             <label class="form-field"><span>Tratta</span><input type="text" name="route" placeholder="Da dove a dove (es. Napoli -> Ischia)" required></label>
             <label class="form-field"><span>Data</span><input type="date" name="date" required></label>
           </div>
-          <div class="mt-5 grid gap-5 sm:grid-cols-2">
+          <div class="mt-5 grid gap-5 sm:grid-cols-3">
             <label class="form-field"><span>Numero persone</span><input type="number" name="people" min="1" step="1" placeholder="Quante persone?" required></label>
             <label class="form-field"><span>Orario indicativo</span><input type="time" name="time"></label>
+            <label class="form-field"><span>Tipo di transfer</span><select name="mode"><option value="advise">Non so ancora</option><option value="shared">Collettivo</option><option value="private">Privato</option></select></label>
           </div>
           <div class="mt-5 grid gap-5 sm:grid-cols-3">
             <label class="form-field"><span>Viaggio</span><select name="trip"><option value="arrival">Solo andata</option><option value="round_trip">Andata e ritorno</option><option value="departure">Solo ritorno</option></select></label>
@@ -146,9 +147,9 @@
     </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script src="scripts/main.min.js?v=20270125"></script>
-  <script src="scripts/effects.js?v=20270125"></script>
-  <script src="scripts/evening.js?v=20270125"></script>
+  <script src="scripts/main.min.js?v=20270126"></script>
+  <script src="scripts/effects.js?v=20270126"></script>
+  <script src="scripts/evening.js?v=20270126"></script>
 </body>
 </html>
 
