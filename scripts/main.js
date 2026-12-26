@@ -739,7 +739,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // Gestionale ITS: prezzi del sito e richieste. Vuoto = collegamento spento (prezzi delle pagine, solo email).
-    const officeUrl = '';
+    const officeUrl = 'https://app.ischiatransferservice.it';
     const officeBase = (() => {
         if (/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)) {
             return safeStorage.get('its_gestionale') || officeUrl;
@@ -863,7 +863,7 @@ document.addEventListener('DOMContentLoaded', () => {
             date: formatBookingDateForEmail(payload.date),
             time: payload.time || fallbackText,
             people,
-            details: [luggage ? `Bagagli: ${luggage}` : '', notes].filter(Boolean).join(' | '),
+            details: [luggage ? `Bagagli: ${luggage}` : '', notes].filter(Boolean).join(' | ') || 'Nessuna nota',
         });
 
         return { reference };
