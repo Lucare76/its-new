@@ -801,7 +801,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // Gestionale ITS: prezzi del sito e richieste. Vuoto = collegamento spento (prezzi delle pagine, solo email).
-    const officeUrl = 'https://app.ischiatransferservice.it';
+    const officeUrl = '';
     const officeBase = (() => {
         if (/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)) {
             return safeStorage.get('its_gestionale') || officeUrl;
