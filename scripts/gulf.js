@@ -31,8 +31,8 @@
 
     holder.innerHTML = `<svg viewBox="36 -14 954 596" aria-hidden="true"><g class="gulf-land">${land}</g>`
         + '<path class="gulf-road"/><path class="gulf-sea"/>'
-        + '<circle class="gulf-stop" cx="558" cy="23" r="6"/><circle class="gulf-stop" cx="518" cy="94" r="6"/><circle class="gulf-end" r="9"/>'
-        + `<g class="gulf-names"><text x="576" y="30">${en ? 'Naples airport' : 'Aeroporto di Napoli'}</text><text x="534" y="112">${en ? 'Naples port' : 'Porto di Napoli'}</text></g>`
+        + '<circle class="gulf-stop" cx="558" cy="23" r="6"/><circle class="gulf-stop" cx="518" cy="94" r="6"/><circle class="gulf-stop" cx="362" cy="115" r="6"/><circle class="gulf-end" r="9"/>'
+        + `<g class="gulf-names"><text x="576" y="30">${en ? 'Naples airport' : 'Aeroporto di Napoli'}</text><text x="534" y="112">${en ? 'Naples port' : 'Porto di Napoli'}</text><text x="362" y="94" text-anchor="middle">Pozzuoli</text></g>`
         + `<g class="gulf-names gulf-places"><text data-to="ischia" x="122" y="338" text-anchor="middle">Ischia</text><text data-to="procida" x="282" y="304" text-anchor="middle">Procida</text><text data-to="capri" x="470" y="568" text-anchor="middle">Capri</text><text data-to="costiera" x="976" y="466" text-anchor="end">${en ? 'Amalfi Coast' : 'Costiera Amalfitana'}</text></g>`
         + `<g class="gulf-rider"><g>${window.itsArt.car}${window.itsArt.boat}</g></g></svg>`
         + `<p>${en ? 'Map data' : 'Dati mappa'} © <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">OpenStreetMap</a></p>`;
