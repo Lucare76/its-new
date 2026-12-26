@@ -531,3 +531,169 @@
 @media (prefers-reduced-motion: reduce) { .its .hero-light { transition: none; } }
 .its .form-field select { padding: 0 12px; }
 @media (max-width: 400px) { .its .form-grid.two input { padding: 0 8px; } }
+
+/* Biglietto del viaggio (scripts/ticket.js) */
+.its .ticket-side { display: none; }
+.its .ticket { --paper: #f8f0dc; margin-top: 20px; color: var(--ink); }
+.its .ticket[hidden] { display: none; }
+.its .tk-paper { position: relative; transition: transform 300ms var(--ease); animation: tk-in 700ms var(--ease); }
+@keyframes tk-in { from { opacity: 0; transform: translateY(56px) rotate(-3deg); } }
+.its .tk-front { position: relative; display: flex; flex-direction: column; }
+.its .tk-main, .its .tk-stub, .its .tk-back { background: var(--paper); }
+.its .tk-main { position: relative; overflow: hidden; border-radius: 14px 14px 0 0; -webkit-mask: radial-gradient(circle at 0 100%, transparent 8px, #000 8.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 100%, transparent 8px, #000 8.5px) right / 51% 100% no-repeat; mask: radial-gradient(circle at 0 100%, transparent 8px, #000 8.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 100%, transparent 8px, #000 8.5px) right / 51% 100% no-repeat; }
+.its .tk-scene { display: block; width: 100%; height: auto; }
+.its .tk-land { transform-origin: 320px 0; }
+.its .is-back .tk-land { transform: scaleX(-1); }
+.its .tk-sky { fill: #bfe0ef; transition: opacity 900ms var(--ease); }
+.its .tk-dusk { fill: #f3bd8b; opacity: 0; }
+.its .tk-night { fill: #12374c; opacity: 0; }
+.its .ticket[data-sky="dusk"] .tk-dusk, .its .ticket[data-sky="night"] .tk-night { opacity: 1; }
+.its .tk-stars { fill: #fff; opacity: 0; transition: opacity 900ms var(--ease); }
+.its .tk-sun { fill: #fff6d8; transition: transform 900ms var(--ease), fill 900ms var(--ease); }
+.its [data-sky="dusk"] .tk-sun { fill: var(--yellow); transform: translateY(58px); }
+.its [data-sky="night"] .tk-sun { fill: #f5f7fa; transform: translate(70px, -14px) scale(1); }
+.its .tk-far { fill: #6f9bb1; transition: fill 900ms var(--ease); }
+.its .tk-near { fill: #2f6079; transition: fill 900ms var(--ease); }
+.its [data-sky="dusk"] .tk-far { fill: #a87a72; }
+.its [data-sky="dusk"] .tk-near { fill: #57495c; }
+.its [data-sky="night"] .tk-far { fill: #1d4a61; }
+.its [data-sky="night"] .tk-near { fill: #0b2a3b; }
+.its .tk-lamps { fill: #ffd76a; opacity: 0; transition: opacity 900ms var(--ease); }
+.its [data-sky="night"] .tk-stars, .its [data-sky="night"] .tk-lamps, .its [data-sky="dusk"] .tk-lamps { opacity: 1; }
+.its .tk-sea { fill: #1e6386; transition: fill 900ms var(--ease); }
+.its [data-sky="dusk"] .tk-sea { fill: #2c4c68; }
+.its [data-sky="night"] .tk-sea { fill: var(--sea); }
+.its .tk-quay, .its .tk-ground { fill: #d9cfb8; transition: opacity 400ms var(--ease); }
+.its [data-sky="night"] .tk-quay, .its [data-sky="night"] .tk-ground { fill: #56707e; }
+.its .tk-ground { opacity: 0; }
+.its .on-island .tk-ground { opacity: 1; }
+.its .tk-wave { fill: none; stroke: rgba(255, 255, 255, 0.4); stroke-width: 2; stroke-linecap: round; }
+.its .tk-mover { color: #fff; transform: translateX(var(--x, 24px)); transition: transform 1100ms cubic-bezier(0.45, 0, 0.2, 1); }
+.its .tk-car, .its .tk-boat { transition: opacity 250ms var(--ease); }
+.its .tk-car { transform: translate(-24px, 109px); }
+.its .tk-boat { transform: translate(-40px, 113px) scale(1.25); opacity: 0; }
+.its .at-sea .tk-car { opacity: 0; }
+.its .at-sea .tk-boat { opacity: 1; }
+.its .tk-mover svg { overflow: visible; opacity: 1; }
+.its .tk-mover .glass { fill: #12374c; }
+.its .tk-car svg { color: var(--ink); }
+.its [data-sky="night"] .tk-car svg { color: #fff; }
+.its .tk-car .glass { fill: #d6e8f1; }
+.its [data-sky="night"] .tk-car .glass { fill: #ffd76a; }
+.its .tk-car .tyre { fill: var(--ink); stroke: var(--paper); stroke-width: 2; }
+.its .ticket small { display: block; font-size: 12px; line-height: 16px; color: var(--ink-2); }
+.its .tk-route { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); gap: 12px; padding: 16px 16px 0; }
+.its .tk-route .tk-arrow { margin-top: 22px; }
+.its .tk-route b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 19px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em; overflow-wrap: break-word; }
+.its .tk-arrow { width: 28px; height: 12px; fill: none; stroke: var(--blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.its .ticket dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto; gap: 12px; margin: 12px 0 0; padding: 0 16px 16px; }
+.its .ticket dt { font-size: 12px; line-height: 16px; color: var(--ink-2); }
+.its .ticket dd { margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.its .ticket .is-empty { color: #8a99b0; }
+.its .ticket .is-new { animation: tk-print 520ms steps(14); }
+@keyframes tk-print { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+/* Tagliando: il bordo strappabile e i due incavi. */
+.its .tk-stub { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 16px; padding: 16px; border-radius: 0 0 14px 14px; border-top: 2px dashed #b9c4d3; -webkit-mask: radial-gradient(circle at 0 0, transparent 8px, #000 8.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 0, transparent 8px, #000 8.5px) right / 51% 100% no-repeat; mask: radial-gradient(circle at 0 0, transparent 8px, #000 8.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 0, transparent 8px, #000 8.5px) right / 51% 100% no-repeat; transition: transform 500ms var(--ease); }
+.its .tk-stub img { display: none; }
+.its .tk-people { display: flex; align-items: baseline; gap: 6px; font-size: 14px; }
+.its .tk-people strong { font-size: 28px; line-height: 32px; font-weight: 600; }
+.its .tk-people .is-empty + span { color: #a9b7cc; }
+.its .tk-code { height: 32px; background: repeating-linear-gradient(90deg, #dde3eb 0 2px, transparent 2px 5px, #dde3eb 5px 6px, transparent 6px 8px, #dde3eb 8px 11px, transparent 11px 13px); }
+.its .tk-code i { display: block; height: 100%; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, var(--paper) 2px 5px, var(--ink) 5px 6px, var(--paper) 6px 8px, var(--ink) 8px 11px, var(--paper) 11px 13px); clip-path: inset(0 calc(100% - var(--done, 0) * 100%) 0 0); transition: clip-path 1100ms cubic-bezier(0.45, 0, 0.2, 1); }
+.its .tk-stub > small:empty { display: none; }
+.its .tk-stub > small { grid-column: 1 / -1; font-variant-numeric: tabular-nums; }
+.its .tk-fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 500ms var(--ease); }
+.its .has-return .tk-fold { grid-template-rows: 1fr; }
+.its .tk-fold > div { overflow: hidden; }
+.its .tk-back { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 16px; margin-top: 6px; padding: 12px 16px; border-radius: 12px; }
+.its .tk-back b { display: block; font-size: 15px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.its .tk-stamp { position: absolute; right: 20px; top: 24px; padding: 8px 16px; border: 3px solid var(--blue); border-radius: 8px; background: var(--paper); color: var(--blue); font-size: 20px; line-height: 28px; font-weight: 600; white-space: nowrap; transform: rotate(-8deg); animation: tk-stamp 260ms 1000ms cubic-bezier(0.3, 0, 0.2, 1) backwards; }
+@keyframes tk-stamp { from { opacity: 0; transform: rotate(-16deg) scale(2.4); } }
+.its .is-stamped .tk-front { animation: tk-hit 260ms 1240ms var(--ease); }
+@keyframes tk-hit { 40% { transform: translateY(4px) rotate(0.6deg); } }
+.its .is-stamped .tk-stub { transform: translateY(8px); transition-delay: 1500ms; }
+.its .sent .ticket { margin: 0 0 32px; }
+.its .sent > h3:first-child { margin-top: 0; }
+@media (min-width: 1024px) {
+    .its .ticket-side { display: block; grid-column: 1; grid-row: 1; padding-top: max(0px, calc(max(100svh, 760px) - 184px - 424px)); pointer-events: none; }
+    .its .hero-text { grid-column: 1; grid-row: 1; transition: opacity 300ms var(--ease), visibility 300ms; }
+    .its .hero-form { grid-column: 2; grid-row: 1; }
+    .its .has-ticket .hero-text { opacity: 0; visibility: hidden; }
+    .its .ticket-side .ticket { --paper: #fffdf6; position: sticky; top: 112px; max-width: 700px; margin: 0; pointer-events: auto; }
+    .its .ticket-side .tk-front { display: grid; grid-template-columns: minmax(0, 1fr) 176px; }
+    .its .ticket-side .tk-main { border-radius: 16px 0 0 16px; -webkit-mask: radial-gradient(circle at 100% 0, transparent 10px, #000 10.5px) top / 100% 51% no-repeat, radial-gradient(circle at 100% 100%, transparent 10px, #000 10.5px) bottom / 100% 51% no-repeat; mask: radial-gradient(circle at 100% 0, transparent 10px, #000 10.5px) top / 100% 51% no-repeat, radial-gradient(circle at 100% 100%, transparent 10px, #000 10.5px) bottom / 100% 51% no-repeat; }
+    .its .ticket-side .tk-route { padding: 20px 24px 0; }
+    .its .ticket-side .tk-route b { font-size: 24px; line-height: 28px; }
+    .its .ticket-side dl { margin-top: 16px; padding: 0 24px 20px; }
+    .its .ticket-side dd { font-size: 15px; }
+    .its .ticket-side .tk-stub { display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 20px; border-radius: 0 16px 16px 0; border-top: 0; border-left: 2px dashed #b9c4d3; -webkit-mask: radial-gradient(circle at 0 0, transparent 10px, #000 10.5px) top / 100% 51% no-repeat, radial-gradient(circle at 0 100%, transparent 10px, #000 10.5px) bottom / 100% 51% no-repeat; mask: radial-gradient(circle at 0 0, transparent 10px, #000 10.5px) top / 100% 51% no-repeat, radial-gradient(circle at 0 100%, transparent 10px, #000 10.5px) bottom / 100% 51% no-repeat; }
+    .its .ticket-side .tk-stub img { display: block; width: 128px; height: auto; }
+    .its .ticket-side .tk-people { flex: 1; flex-direction: column; justify-content: flex-end; gap: 0; }
+    .its .ticket-side .tk-people strong { font-size: 52px; line-height: 56px; letter-spacing: -0.02em; }
+    .its .ticket-side .tk-code { height: 48px; }
+    .its .ticket-side .tk-back { margin-top: 8px; padding: 12px 24px; }
+    .its .ticket-side .is-stamped .tk-stub { transform: translateX(10px) rotate(1.2deg); }
+    .its .ticket-side .tk-stamp { right: 212px; font-size: 24px; line-height: 32px; }
+}
+
+/* Giro dell'isola accanto ai prezzi per zona (scripts/island.js) */
+.its .island-map { position: relative; }
+.its .island-map svg:not([class]) { display: block; width: 100%; height: auto; border-radius: 16px; background: var(--sea); }
+.its .island-land { fill: #2f6079; stroke: #5a889f; stroke-width: 0.5; stroke-linejoin: round; }
+.its .island-roads path { fill: none; stroke: #6f9bb1; stroke-width: 0.8; stroke-linecap: round; }
+.its .island-way { fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.its .island-stop { cursor: pointer; fill: var(--sea); stroke: #fff; stroke-width: 0.8; }
+.its .island-stop .island-hit { fill: transparent; stroke: none; }
+.its .island-stop circle:last-child { transform-box: fill-box; transform-origin: center; transition: transform 250ms var(--ease), fill 250ms var(--ease); }
+.its .island-stop:hover circle:last-child, .its .island-stop.is-on circle:last-child { transform: scale(1.5); }
+.its .island-stop.arrived circle:last-child { fill: var(--yellow); }
+.its .island-port { fill: #fff; }
+.its .island-car { color: #fff; pointer-events: none; }
+.its .island-car > g { transform: scale(calc(var(--face, 1) * 0.24), 0.24); transition: transform 150ms var(--ease); }
+.its .island-car svg { overflow: visible; opacity: 1; }
+.its .island-car .glass { fill: var(--sea); }
+.its .island-car .tyre { fill: #fff; stroke: var(--sea); stroke-width: 2; }
+.its .island-map .island-tag { position: absolute; right: 20px; bottom: 16px; margin: 0; color: #fff; text-align: right; }
+.its .island-tag span { display: block; font-size: 15px; line-height: 20px; color: #d3e1ea; }
+.its .island-tag strong { display: block; font-size: 32px; line-height: 40px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.its .island.arrived .island-tag strong { animation: tk-print 320ms var(--ease); }
+.its .island .island-credit { margin: 8px 0 0; font-size: 13px; line-height: 20px; color: var(--ink-2); }
+.its .island-credit a { text-decoration: underline; }
+.its .zones.live th button { width: 100%; min-height: 28px; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.its .zones.live tbody th, .its .zones.live thead th:first-child { padding-left: 12px; }
+.its .zones.live tbody td { padding-right: 12px; }
+.its .island { scroll-margin-top: 112px; }
+.its .zones.live tbody tr:hover th { color: var(--blue); }
+.its .zones.live th button::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 12px; border: 2px solid #a9b7cc; border-radius: 50%; vertical-align: -1px; }
+.its .zones.live .is-picked th button::before { border-color: var(--blue); background: var(--yellow); }
+
+/* Ischia di sera sopra il fondo pagina (scripts/evening.js) */
+.its .evening { position: relative; height: clamp(232px, 24vw, 400px); margin-bottom: -1px; overflow: hidden; contain: strict; background: var(--sea); }
+.its .ev-layer { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.its .ev-night { opacity: 0; will-change: opacity; }
+.its .ev-stars { fill: #fff; }
+.its .ev-hill { fill: #153c51; }
+.its .ev-homes { fill: #33586d; }
+.its .ev-castle { fill: #0c2b3c; }
+.its .ev-sea { fill: var(--sea); }
+.its .ev-lights { fill: #ffd76a; }
+.its .ev-lights g { opacity: 0; transition: opacity 500ms var(--ease); }
+.its .ev-lights .is-on { opacity: 1; }
+.its .ev-glint { opacity: 0.28; }
+.its .ev-boat { overflow: visible; color: #fff; will-change: transform; }
+.its .ev-boat svg { overflow: visible; opacity: 1; }
+.its .ev-boat .glass { fill: #ffd76a; }
+.its .ev-wake { fill: none; stroke: rgba(255, 255, 255, 0.35); stroke-width: 2; stroke-linecap: round; }
+@media (prefers-reduced-motion: reduce) { .its .ticket *, .its .ticket.is-stamped .tk-stub, .its .island *, .its .evening * { animation: none; transition: none; } }
+/* clip taglia come hidden, ma permette al biglietto di restare visibile mentre si compila. */
+@supports (overflow: clip) { body.its { overflow-x: clip; overflow-y: visible; } .its .hero-section { overflow: clip; } }
+@media (max-width: 640px) {
+    .its .island-map { border-radius: 16px; background: var(--sea); }
+    .its .island-map .island-tag { position: static; display: flex; justify-content: space-between; align-items: center; padding: 0 16px 12px; text-align: left; }
+    .its .island-tag strong { font-size: 24px; line-height: 32px; }
+}
+/* Il totale resta accanto alla mappa e alle zone; i campi non finiscono sotto il biglietto passando da uno all'altro. */
+@media (min-width: 1024px) and (min-height: 720px) {
+    .its #prezzi .split > :first-child, .its #prices .split > :first-child { position: sticky; top: 112px; }
+    .its .hero-booking-progressive :is(input, select) { scroll-margin: 144px 0 24px; }
+}

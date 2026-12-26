@@ -652,7 +652,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         updateHeroRoute();
-        setHeroFormExpanded(heroAdvancedHasValues());
+        // I dati della visita precedente restano, ma si riparte sempre dal primo passo: titolo visibile, biglietto dopo "Continua".
+        setHeroFormExpanded(false);
     };
 
     // Ogni servizio chiede solo quello che serve: il porto conta soltanto per Porto -> Hotel, il ritorno solo se richiesto.
@@ -1141,16 +1142,6 @@ document.addEventListener('DOMContentLoaded', () => {
         window.setTimeout(() => {
             firstField.focus({ preventScroll: true });
         }, 180);
-    };
-
-    const heroAdvancedHasValues = () => {
-        if (!heroAdvancedContainer) {
-            return false;
-        }
-
-        return Array.from(heroAdvancedContainer.querySelectorAll('input, select, textarea')).some((field) => (
-            field.type !== 'radio' && String(field.value || '').trim() && !field.selectedOptions?.[0]?.defaultSelected
-        ));
     };
 
     const scrollHeroAdvancedIntoView = () => {
