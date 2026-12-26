@@ -898,6 +898,33 @@ document.addEventListener('DOMContentLoaded', () => {
             .trim();
     };
 
+    // Campi della nuova grafica per l'ufficio, sempre in italiano: andata e ritorno separati, niente ripetizioni.
+    const officeEmailFields = (payload, luggage, notes) => {
+        const lead = payload.lead || {};
+        const trip = lead.trip || 'arrival';
+        const day = (value) => {
+            const iso = normalizeDateForValidation(value);
+            return iso
+                ? new Date(`${iso}T12:00:00Z`).toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+                : 'Data da definire';
+        };
+        const hour = (value) => (value ? `ore ${value}` : 'ora da definire');
+        const back = trip === 'departure';
+        const service = String(payload.service || '').replace('Richiesta Transfer da Form Contatti', 'Richiesta dalla pagina Contatti').replace(/->/g, '→');
+        return {
+            trip_type: { arrival: 'Solo andata', round_trip: 'Andata e ritorno', departure: 'Solo ritorno da Ischia' }[trip],
+            // Solo ritorno: la tratta si legge al contrario.
+            service_name: back ? service.replace(/^(Transfer )?(.+?) → (.+)$/, (all, prefix, from, to) => `${prefix || ''}${to} → ${from}`) : service,
+            out_date: back ? 'Non richiesta' : day(payload.date),
+            out_time: back ? '' : hour(payload.time),
+            back_date: back ? day(payload.date) : lead.return_date ? day(lead.return_date) : 'Non richiesto',
+            back_time: back ? hour(payload.time) : lead.return_date ? hour(lead.return_time) : '',
+            place: [lead.destination || payload.route, lead.arrival_port ? `porto: ${lead.arrival_port}` : ''].filter(Boolean).join(', '),
+            luggage: luggage || 'Non indicati',
+            notes: notes || 'Nessuna nota',
+        };
+    };
+
     const postBookingEmailJs = async (payload, reference) => {
         if (typeof emailjs === 'undefined' || typeof emailjs.send !== 'function') {
             throw new Error(messages.bookingSaveError);
@@ -928,6 +955,7 @@ document.addEventListener('DOMContentLoaded', () => {
             time: `${payload.time || fallbackText}${lead.return_time ? `, ritorno ${lead.return_time}` : ''}`,
             people,
             details: [luggage ? `Bagagli: ${luggage}` : '', notes].filter(Boolean).join(' | ') || 'Nessuna nota',
+            ...officeEmailFields(payload, lead.luggage || luggage, lead.notes || notes),
         });
 
         return { reference };
