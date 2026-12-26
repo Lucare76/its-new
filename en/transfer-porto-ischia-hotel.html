@@ -62,8 +62,8 @@
     ]
   }
   </script>
-  <link href="../styles/generated.css?v=20270111" rel="stylesheet">
-    <link href="../styles/site.css?v=20270111" rel="stylesheet">
+  <link href="../styles/generated.css?v=20270113" rel="stylesheet">
+    <link href="../styles/site.css?v=20270113" rel="stylesheet">
 </head>
 <body class="its">
   <header class="fixed inset-x-0 top-0 z-50">
@@ -131,31 +131,20 @@
                                         <span>Service</span>
                                         <select name="hero-service" data-progressive-required="true">
                                         <option value="">Select</option>
-                                        <option>Naples Airport -> Ischia Island</option>
-                                        <option>Naples Centrale -> Ischia Island</option>
-                                        <option selected>Ischia Porto -> Hotel</option>
-                                        <option>Casamicciola -> Hotel</option>
-                                        <option>Local transfer in Ischia</option>
-                                        <option>Private group transfer</option>
-                                        <option>Other</option>
+                                        <option data-code="airport">Naples Airport -> Ischia Island</option>
+                                        <option data-code="station">Naples Centrale -> Ischia Island</option>
+                                        <option data-code="port" data-port="Ischia Porto" selected>Ischia Porto -> Hotel</option>
+                                        <option data-code="port" data-port="Casamicciola">Casamicciola -> Hotel</option>
+                                        <option data-code="other">Local transfer in Ischia</option>
+                                        <option data-code="private">Private group transfer</option>
+                                        <option data-code="other">Other</option>
                                     </select>
                                     </label>
 <label class="booking-field">
-                                        <span>Route or hotel</span>
-                                        <input type="text" name="hero-route" placeholder="Hotel or final address" data-progressive-required="true">
+                                        <span>Hotel or address in Ischia</span>
+                                        <input type="text" name="hero-route" placeholder="Where should we take you?" data-progressive-required="true">
                                     </label>
 <div class="form-grid two">
-<label class="booking-field">
-                                        <span>Arrival point</span>
-                                        <select name="hero-arrival">
-                                            <option value="">Select</option>
-                                            <option>Ischia Porto</option>
-                                            <option>Casamicciola</option>
-                                            <option>Forio</option>
-                                            <option>Hotel / villa / apartment</option>
-                                            <option>I don't know yet</option>
-                                        </select>
-                                    </label>
 <label class="booking-field">
                                         <span>Approx. time</span>
                                         <input type="time" name="hero-time">
@@ -324,9 +313,9 @@
     </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script src="../scripts/main.min.js?v=20270111"></script>
-  <script src="../scripts/effects.js?v=20270111"></script>
-  <script src="../scripts/sea.js?v=20270111"></script>
+  <script src="../scripts/main.min.js?v=20270113"></script>
+  <script src="../scripts/effects.js?v=20270113"></script>
+  <script src="../scripts/light.js?v=20270113"></script><script src="../scripts/sea.js?v=20270113"></script>
 </body>
 </html>
 

@@ -3,7 +3,7 @@
 (() => {
     const hero = document.getElementById('hero');
     const media = hero && hero.querySelector('.hero-media');
-    const image = media && media.querySelector('img');
+    let image = media && media.querySelector('img');
     const saver = navigator.connection && navigator.connection.saveData;
     if (!image || saver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -138,7 +138,11 @@ float k=mask*clamp(live*5.,0.,1.);gl_FragColor=vec4(c*k,k);}`;
             draw();
         }).observe(media);
     };
-    const ready = () => (window.requestIdleCallback || ((run) => setTimeout(run, 300)))(() => image.decode().then(begin).catch(() => {}));
+    const ready = () => (window.requestIdleCallback || ((run) => setTimeout(run, 300)))(async () => {
+        // Di sera la foto cambia (light.js): le onde usano quella che si vede.
+        image = (await window.itsLight) || image;
+        image.decode().then(begin).catch(() => {});
+    });
     if (document.readyState === 'complete') ready();
     else window.addEventListener('load', ready, { once: true });
 })();

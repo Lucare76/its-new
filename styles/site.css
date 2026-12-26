@@ -509,3 +509,10 @@
 }
 @keyframes page-out { to { opacity: 0; } }
 @keyframes page-in { from { opacity: 0; transform: translateY(16px); } }
+
+.booking-field[hidden] { display: none; }
+
+/* Foto iniziale con la luce dell'ora di Ischia (light.js) */
+.its .hero-light { position: absolute; inset: 0; opacity: 0; transition: opacity 2.4s cubic-bezier(0.4, 0, 0.2, 1); }
+.its .hero-light.is-on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .its .hero-light { transition: none; } }

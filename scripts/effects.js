@@ -46,7 +46,9 @@
     if (table) {
         const rows = Array.from(table.tBodies[0].rows);
         const names = Array.from(table.tHead.rows[0].cells).slice(1).map((cell) => cell.textContent);
-        const each = rows.map((row) => Array.from(row.cells).slice(1).map((cell) => Number(cell.textContent.replace(/[^\d]/g, ''))));
+        const read = () => rows.map((row) => Array.from(row.cells).slice(1).map((cell) => Number(cell.textContent.match(/\d+(?:[.,]\d+)?/)[0].replace(',', '.'))));
+        const money = (value) => (Number.isInteger(value) ? String(value) : value.toFixed(2).replace('.', en ? '.' : ','));
+        let each = read();
         const box = document.createElement('div');
         box.className = 'total';
         box.innerHTML = `<fieldset><legend>${en ? 'How many of you?' : 'In quanti siete?'}</legend><div class="total-pick">${rows.map((row, index) => `<label><input type="radio" name="total-people" value="${index + 1}"><span>${index + 1}</span></label>`).join('')}</div></fieldset>`
@@ -70,7 +72,7 @@
                 const eased = 1 - (1 - part) ** 3;
                 cells.forEach((cell, index) => {
                     shown[index] = from[index] + (to[index] - from[index]) * eased;
-                    cell.textContent = Math.round(shown[index]);
+                    cell.textContent = part < 1 ? Math.round(shown[index]) : money(Math.round(to[index] * 100) / 100);
                 });
                 if (part < 1) frame = requestAnimationFrame(step);
             };
@@ -79,6 +81,8 @@
         box.addEventListener('change', (event) => show(Number(event.target.value), !calm.matches));
         box.querySelector('input[value="2"]').checked = true;
         show(2, false);
+        // Prezzi aggiornati dal gestionale: il totale segue la tabella.
+        document.addEventListener('its:prices', () => { each = read(); show(people, false); });
         link.addEventListener('click', () => {
             const select = document.querySelector('[name="hero-people"]');
             const option = select && Array.from(select.options).find((item) => item.textContent.trim().startsWith(`${people} `));

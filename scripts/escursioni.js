@@ -32,6 +32,31 @@
     return '<div class="exc-rich-copy"><p>' + description + '</p></div>';
   }
 
+  // Prezzi cambiati dal gestionale (window.itsPrices, in centesimi) al posto di quelli del file.
+  function formatEuro(cents, lang) {
+    return '\u20AC' + (cents % 100 ? (cents / 100).toFixed(2).replace('.', lang === 'en' ? '.' : ',') : String(cents / 100));
+  }
+
+  function applyOfficePrices(data, lang) {
+    var prices = window.itsPrices;
+    if (!prices) {
+      return data;
+    }
+    return Object.assign({}, data, {
+      items: (data.items || []).map(function (item) {
+        var cents = prices['exc.' + item.id];
+        var max = prices['exc.' + item.id + '.max'];
+        if (!cents) {
+          return item;
+        }
+        return Object.assign({}, item, {
+          price: cents / 100,
+          priceNote: max && max !== cents ? formatEuro(cents, lang) + ' / ' + formatEuro(max, lang) : ''
+        });
+      })
+    });
+  }
+
   function getNumericPrice(item) {
     if (typeof item.price === 'number' && !isNaN(item.price)) {
       return item.price;
@@ -71,7 +96,7 @@
     }
     if (priceEl) {
       priceEl.textContent = minPrice !== null
-        ? ((lang === 'en' ? 'From ' : 'Da ') + '\u20AC' + Number(minPrice).toFixed(0))
+        ? ((lang === 'en' ? 'From ' : 'Da ') + formatEuro(Math.round(minPrice * 100), lang))
         : '--';
     }
   }
@@ -152,7 +177,7 @@
       var notes = getLocalizedField(item, 'notes', lang);
       var description = getLocalizedField(item, 'description', lang);
       var richContent = buildRichContent(item, lang);
-      var priceStr = item.priceNote ? item.priceNote : (item.price ? '\u20AC' + Number(item.price).toFixed(0) : '');
+      var priceStr = item.priceNote ? item.priceNote : (item.price ? formatEuro(Math.round(Number(item.price) * 100), lang) : '');
       var includesLabel = lang === 'en' ? 'Included' : 'Incluso';
       var teaserHtml = description
         ? '<p class="exc-teaser">' + description + '</p>'
@@ -230,7 +255,10 @@
     : fetchJson(fallbackUrl);
 
   dataPromise
-    .then(function (data) { renderExcursions(data, lang); })
+    .then(function (data) {
+      renderExcursions(applyOfficePrices(data, lang), lang);
+      document.addEventListener('its:prices', function () { renderExcursions(applyOfficePrices(data, lang), lang); });
+    })
     .catch(function (err) {
       var g = document.getElementById('exc-grid');
       if (g) {

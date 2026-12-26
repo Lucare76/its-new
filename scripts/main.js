@@ -651,7 +651,32 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
+        updateHeroRoute();
         setHeroFormExpanded(heroAdvancedHasValues());
+    };
+
+    // Ogni servizio chiede solo quello che serve: il porto di sbarco conta soltanto per Porto -> Hotel.
+    const updateHeroRoute = () => {
+        const service = heroBookingForm.querySelector('[name="hero-service"]')?.selectedOptions[0];
+        const port = heroBookingForm.querySelector('[name="hero-arrival"]');
+        const route = heroBookingForm.querySelector('[name="hero-route"]');
+        const code = service?.dataset.code || '';
+        if (port) {
+            const field = port.closest('label');
+            field.hidden = code !== 'port';
+            if (field.hidden) {
+                port.value = '';
+            }
+        }
+        if (route) {
+            const free = code === 'private' || code === 'other';
+            const texts = language === 'en'
+                ? [['Hotel or address in Ischia', 'Where should we take you?'], ['Pick-up and destination', 'From where to where?']]
+                : [['Hotel o indirizzo a Ischia', 'Dove ti portiamo?'], ['Partenza e destinazione', 'Da dove a dove?']];
+            const [label, hint] = texts[free ? 1 : 0];
+            route.closest('label').querySelector('span').textContent = label;
+            route.placeholder = hint;
+        }
     };
 
     const bindTracking = () => {
@@ -713,6 +738,81 @@ document.addEventListener('DOMContentLoaded', () => {
         return `ITS-${year}-${num}`;
     };
 
+    // Gestionale ITS: prezzi del sito e richieste. Vuoto = collegamento spento (prezzi delle pagine, solo email).
+    const officeUrl = '';
+    const officeBase = (() => {
+        if (/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)) {
+            return safeStorage.get('its_gestionale') || officeUrl;
+        }
+        return officeUrl;
+    })();
+
+    const officeFetch = async (path, options = {}) => {
+        const controller = new AbortController();
+        const timer = window.setTimeout(() => controller.abort(), 8000);
+        try {
+            const response = await fetch(`${officeBase}/api/public/site/${path}`, { ...options, signal: controller.signal });
+            return response.ok ? await response.json() : null;
+        } catch (error) {
+            return null;
+        } finally {
+            window.clearTimeout(timer);
+        }
+    };
+
+    const clientId = () => (crypto.randomUUID
+        ? crypto.randomUUID()
+        : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (digit) => (digit ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (digit / 4)))).toString(16)));
+
+    // Non fallisce mai: risponde solo se il gestionale ha registrato la richiesta.
+    const sendToOffice = async (payload, reference) => {
+        if (!officeBase || !payload.lead) {
+            return false;
+        }
+        const result = await officeFetch('requests', {
+            method: 'POST',
+            keepalive: true,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                client_id: clientId(),
+                reference,
+                language,
+                name: payload.name,
+                email: payload.email,
+                phone: payload.phone,
+                date: payload.date,
+                time: payload.time,
+                page: window.location.pathname,
+                website: payload.website,
+                ...payload.lead,
+            }),
+        });
+        return Boolean(result && result.ok);
+    };
+
+    // I prezzi scritti nelle pagine restano validi finché il gestionale non risponde.
+    const loadOfficePrices = async () => {
+        if (!officeBase || !document.querySelector('[data-price], #exc-grid')) {
+            return;
+        }
+        const result = await officeFetch('prices');
+        if (!result || !result.prices) {
+            return;
+        }
+        const separator = language === 'en' ? '.' : ',';
+        document.querySelectorAll('[data-price]').forEach((element) => {
+            const cents = result.prices[element.dataset.price];
+            const text = element.firstChild;
+            if (!Number.isInteger(cents) || cents <= 0 || !text) {
+                return;
+            }
+            const decimals = cents % 100 || element.hasAttribute('data-price-decimals') ? 2 : 0;
+            text.textContent = `€${(cents / 100).toFixed(decimals).replace('.', separator)}${element.children.length ? ' ' : ''}`;
+        });
+        window.itsPrices = result.prices;
+        document.dispatchEvent(new CustomEvent('its:prices'));
+    };
+
     const formatBookingDateForEmail = (value) => {
         const normalized = normalizeDateForValidation(value);
         if (!normalized) {
@@ -736,12 +836,11 @@ document.addEventListener('DOMContentLoaded', () => {
             .trim();
     };
 
-    const postBookingEmailJs = async (payload) => {
+    const postBookingEmailJs = async (payload, reference) => {
         if (typeof emailjs === 'undefined' || typeof emailjs.send !== 'function') {
             throw new Error(messages.bookingSaveError);
         }
 
-        const reference = generateReference();
         const details = payload.details || 'Nessun dettaglio';
         const fallbackText = language === 'en' ? 'Not provided' : 'Non indicato';
         const phoneFromDetails = (details.match(/(?:Telefono|Phone):\s*([^|]+)/i) || [])[1]?.trim() || '';
@@ -770,17 +869,17 @@ document.addEventListener('DOMContentLoaded', () => {
         return { reference };
     };
 
-    const postBooking = async (payload) => {
+    const postBookingByEmail = async (payload, reference) => {
         let response;
 
         try {
             response = await fetch('/api/bookings', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload),
+                body: JSON.stringify({ ...payload, lead: undefined }),
             });
         } catch (error) {
-            return postBookingEmailJs(payload);
+            return postBookingEmailJs(payload, reference);
         }
 
         const contentType = String(response.headers.get('content-type') || '').toLowerCase();
@@ -796,7 +895,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (!contentType.includes('application/json')) {
-            return postBookingEmailJs(payload);
+            return postBookingEmailJs(payload, reference);
         }
 
         if (!response.ok) {
@@ -808,6 +907,20 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         return data.booking;
+    };
+
+    // Email e gestionale partono insieme: basta che uno dei due riceva la richiesta.
+    const postBooking = async (payload) => {
+        const reference = generateReference();
+        const office = sendToOffice(payload, reference);
+        try {
+            return await postBookingByEmail(payload, reference);
+        } catch (error) {
+            if (await office) {
+                return { reference };
+            }
+            throw error;
+        }
     };
 
     const createWhatsAppFloat = () => {
@@ -1178,7 +1291,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const formData = heroFormData;
             const service = String(formData.get('hero-service') || '').trim();
-            const arrivalPoint = String(formData.get('hero-arrival') || '').trim();
+            const serviceOption = heroBookingForm.querySelector('[name="hero-service"]')?.selectedOptions[0];
+            const arrivalPoint = String(formData.get('hero-arrival') || '').trim() || serviceOption?.dataset.port || '';
             const name = initialName;
             const email = String(formData.get('hero-email') || '').trim();
             const phone = initialPhone;
@@ -1260,10 +1374,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 const luggageLabel = language === 'en' ? 'Luggage' : 'Bagagli';
                 const detailsLabel = language === 'en' ? 'Final stop' : 'Destinazione finale';
                 const routeLabel = language === 'en' ? 'Route' : 'Tratta';
-                const arrivalLabel = language === 'en' ? 'Arrival point' : 'Punto di arrivo';
+                const arrivalLabel = language === 'en' ? 'Arrival port' : 'Porto di sbarco';
                 const detailsParts = [
                     `${routeLabel}: ${service}`,
-                    `${arrivalLabel}: ${arrivalPoint}`,
+                    arrivalPoint ? `${arrivalLabel}: ${arrivalPoint}` : '',
                     `${detailsLabel}: ${route}`,
                     `${language === 'en' ? 'Passengers' : 'Passeggeri'}: ${people || 'n/a'}`,
                     luggage ? `${luggageLabel}: ${luggage}` : '',
@@ -1272,7 +1386,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 ].filter(Boolean);
                 const booking = await postBooking({
                     service,
-                    route: `${service} | ${arrivalPoint} | ${route}`,
+                    route: [service, arrivalPoint, route].filter(Boolean).join(' | '),
                     date,
                     time,
                     name,
@@ -1281,6 +1395,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     details: detailsParts.join(' | '),
                     source: 'PUBLIC_HERO_WIDGET',
                     website,
+                    lead: {
+                        service_code: serviceOption?.dataset.code || 'other',
+                        service_label: service,
+                        destination: route,
+                        arrival_port: arrivalPoint,
+                        people,
+                        luggage,
+                        notes,
+                    },
                 });
 
                 setFeedback(
@@ -1333,6 +1456,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 payload.phone = contactPhone;
             }
             payload.details = `${contactPhone ? `${language === 'en' ? 'Phone' : 'Telefono'}: ${contactPhone} | ` : ''}${language === 'en' ? 'Passengers' : 'Passeggeri'}: ${people || 'n/a'}${payload.time ? ` | ${language === 'en' ? 'Estimated time' : 'Orario indicativo'}: ${payload.time}` : ''}${notes ? ` | ${language === 'en' ? 'Notes' : 'Note'}: ${notes}` : ''}`;
+
+            payload.lead = {
+                service_code: 'other',
+                service_label: language === 'en' ? 'Contact form request' : 'Richiesta dal modulo contatti',
+                destination: payload.route,
+                people,
+                notes,
+            };
 
             if (!payload.name) missingFields.push('name');
             if (!payload.email) missingFields.push('email');
@@ -1438,6 +1569,16 @@ document.addEventListener('DOMContentLoaded', () => {
     bindFormOpenTracking(heroBookingForm, 'hero-booking-form', 'PUBLIC_HERO_WIDGET');
     bindFormOpenTracking(contactForm, 'contact-form', 'PUBLIC_CONTACT_FORM');
     bindDraftPersistence(contactForm, storageKeys.contactDraft, ['name', 'route', 'people', 'date']);
+    if (heroBookingForm) {
+        heroBookingForm.addEventListener('change', (event) => {
+            if (event.target.name === 'hero-service') {
+                updateHeroRoute();
+            }
+        });
+        heroBookingForm.addEventListener('reset', () => window.setTimeout(updateHeroRoute));
+    }
+    loadOfficePrices();
+
     bindDraftPersistence(heroBookingForm, storageKeys.heroDraft, ['hero-name', 'hero-phone', 'hero-service', 'hero-arrival', 'hero-route', 'hero-people', 'hero-luggage', 'hero-date', 'hero-email', 'hero-time', 'hero-notes']);
     prefillHeroForm();
     prefillContactForm();
