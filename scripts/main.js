@@ -655,28 +655,90 @@ document.addEventListener('DOMContentLoaded', () => {
         setHeroFormExpanded(heroAdvancedHasValues());
     };
 
-    // Ogni servizio chiede solo quello che serve: il porto di sbarco conta soltanto per Porto -> Hotel.
+    // Ogni servizio chiede solo quello che serve: il porto conta soltanto per Porto -> Hotel, il ritorno solo se richiesto.
+    const heroTrip = () => heroBookingForm?.querySelector('[name="hero-trip"]:checked')?.value || 'arrival';
+
+    const setFieldText = (field, label, placeholder) => {
+        const box = field?.closest('label');
+        if (!box) {
+            return;
+        }
+        box.querySelector('span').textContent = label;
+        if (placeholder) {
+            field.placeholder = placeholder;
+        }
+    };
+
+    const showReturnFields = (form, prefix, visible) => {
+        const start = form.querySelector(`[name="${prefix}date"]`)?.value;
+        ['return-date', 'return-time'].forEach((name) => {
+            const field = form.querySelector(`[name="${prefix}${name}"]`);
+            if (!field) {
+                return;
+            }
+            field.closest('label').hidden = !visible;
+            if (!visible) {
+                field.value = '';
+            }
+            if (name === 'return-date') {
+                field.required = visible;
+                field.min = start && start > getTodayIso() ? start : getTodayIso();
+            }
+        });
+    };
+
     const updateHeroRoute = () => {
-        const service = heroBookingForm.querySelector('[name="hero-service"]')?.selectedOptions[0];
+        const en = language === 'en';
+        const code = heroBookingForm.querySelector('[name="hero-service"]')?.selectedOptions[0]?.dataset.code || '';
         const port = heroBookingForm.querySelector('[name="hero-arrival"]');
-        const route = heroBookingForm.querySelector('[name="hero-route"]');
-        const code = service?.dataset.code || '';
-        if (port) {
-            const field = port.closest('label');
-            field.hidden = code !== 'port';
-            if (field.hidden) {
-                port.value = '';
+        const tripBox = heroBookingForm.querySelector('.trip');
+        if (tripBox) {
+            tripBox.hidden = code === 'other';
+            if (tripBox.hidden) {
+                tripBox.querySelector('[value="arrival"]').checked = true;
             }
         }
-        if (route) {
-            const free = code === 'private' || code === 'other';
-            const texts = language === 'en'
-                ? [['Hotel or address in Ischia', 'Where should we take you?'], ['Pick-up and destination', 'From where to where?']]
-                : [['Hotel o indirizzo a Ischia', 'Dove ti portiamo?'], ['Partenza e destinazione', 'Da dove a dove?']];
-            const [label, hint] = texts[free ? 1 : 0];
-            route.closest('label').querySelector('span').textContent = label;
-            route.placeholder = hint;
+        const trip = heroTrip();
+        const back = trip === 'departure';
+        if (port) {
+            port.closest('label').hidden = code !== 'port';
+            if (code !== 'port') {
+                port.value = '';
+            }
+            setFieldText(port, back ? 'Porto di partenza' : 'Porto di sbarco');
         }
+        const free = code === 'private' || code === 'other';
+        const [label, hint] = free
+            ? (en ? ['Pick-up and destination', 'From where to where?'] : ['Partenza e destinazione', 'Da dove a dove?'])
+            : back
+                ? (en ? ['Your hotel or address in Ischia', 'Where do we pick you up?'] : ['Il tuo hotel o indirizzo a Ischia', 'Da dove parti?'])
+                : (en ? ['Hotel or address in Ischia', 'Where should we take you?'] : ['Hotel o indirizzo a Ischia', 'Dove ti portiamo?']);
+        setFieldText(heroBookingForm.querySelector('[name="hero-route"]'), label, hint);
+
+        const time = heroBookingForm.querySelector('[name="hero-time"]');
+        const timeTexts = {
+            arrival: en ? 'Approx. time' : 'Orario indicativo',
+            round_trip: en ? 'Arrival time' : 'Orario di arrivo',
+            departure: en ? 'Flight, train, ferry time' : 'Ora volo, treno, nave',
+        };
+        setFieldText(time, timeTexts[trip]);
+        time?.closest('label').classList.toggle('is-wide', trip === 'round_trip' && (!port || code !== 'port'));
+        showReturnFields(heroBookingForm, 'hero-', trip === 'round_trip');
+    };
+
+    // Null se va bene, altrimenti il messaggio per il cliente.
+    const returnDateError = (trip, date, returnDate, returnTime) => {
+        if (trip !== 'round_trip') {
+            return null;
+        }
+        const en = language === 'en';
+        if (!returnDate) {
+            return en ? 'Add the return date.' : 'Indica la data del ritorno.';
+        }
+        if (!isValidDate(returnDate) || normalizeDateForValidation(returnDate) < normalizeDateForValidation(date)) {
+            return en ? 'The return date cannot be before the outbound date.' : 'Il ritorno non può essere prima dell\'andata.';
+        }
+        return isValidTime(returnTime) ? null : messages.invalidTime;
     };
 
     const bindTracking = () => {
@@ -841,6 +903,7 @@ document.addEventListener('DOMContentLoaded', () => {
             throw new Error(messages.bookingSaveError);
         }
 
+        const lead = payload.lead || {};
         const details = payload.details || 'Nessun dettaglio';
         const fallbackText = language === 'en' ? 'Not provided' : 'Non indicato';
         const phoneFromDetails = (details.match(/(?:Telefono|Phone):\s*([^|]+)/i) || [])[1]?.trim() || '';
@@ -858,10 +921,11 @@ document.addEventListener('DOMContentLoaded', () => {
             name: payload.name,
             email: payload.email,
             phone: payload.phone || phoneFromDetails || fallbackText,
-            service: payload.service,
+            // Il viaggio entra nei campi che ogni modello mostra già: nessuna email può perderlo.
+            service: `${payload.service}${{ round_trip: ', andata e ritorno', departure: ', solo ritorno da Ischia' }[lead.trip] || ''}`,
             route: payload.route,
-            date: formatBookingDateForEmail(payload.date),
-            time: payload.time || fallbackText,
+            date: `${formatBookingDateForEmail(payload.date)}${lead.return_date ? `, ritorno ${formatBookingDateForEmail(lead.return_date)}` : ''}`,
+            time: `${payload.time || fallbackText}${lead.return_time ? `, ritorno ${lead.return_time}` : ''}`,
             people,
             details: [luggage ? `Bagagli: ${luggage}` : '', notes].filter(Boolean).join(' | ') || 'Nessuna nota',
         });
@@ -1057,7 +1121,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         return Array.from(heroAdvancedContainer.querySelectorAll('input, select, textarea')).some((field) => (
-            String(field.value || '').trim() && !field.selectedOptions?.[0]?.defaultSelected
+            field.type !== 'radio' && String(field.value || '').trim() && !field.selectedOptions?.[0]?.defaultSelected
         ));
     };
 
@@ -1300,6 +1364,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const time = String(formData.get('hero-time') || '').trim();
             const route = String(formData.get('hero-route') || '').trim();
             const people = String(formData.get('hero-people') || '').trim();
+            const trip = heroTrip();
+            const returnDate = String(formData.get('hero-return-date') || '').trim();
+            const returnTime = String(formData.get('hero-return-time') || '').trim();
             const luggage = String(formData.get('hero-luggage') || '').trim();
             const notes = String(formData.get('hero-notes') || '').trim();
             const website = String(formData.get('website') || '').trim();
@@ -1353,6 +1420,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
+            const returnError = returnDateError(trip, date, returnDate, returnTime);
+            if (returnError) {
+                trackFormError({
+                    formId: 'hero-booking-form',
+                    errorType: 'invalid_return',
+                    errorMessage: returnError,
+                });
+                setFeedback(heroBookingFeedback, returnError, 'error');
+                return;
+            }
+
             heroFunnelState.step2Complete = true;
             markHeroFunnelEvent('form_step2_complete', {
                 funnel_step: 'form_step2_complete',
@@ -1379,6 +1457,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     `${routeLabel}: ${service}`,
                     arrivalPoint ? `${arrivalLabel}: ${arrivalPoint}` : '',
                     `${detailsLabel}: ${route}`,
+                    returnDate ? `${language === 'en' ? 'Return' : 'Ritorno'}: ${returnDate}${returnTime ? ` ${returnTime}` : ''}` : '',
                     `${language === 'en' ? 'Passengers' : 'Passeggeri'}: ${people || 'n/a'}`,
                     luggage ? `${luggageLabel}: ${luggage}` : '',
                     phone ? `${phoneLabel}: ${phone}` : '',
@@ -1400,6 +1479,9 @@ document.addEventListener('DOMContentLoaded', () => {
                         service_label: service,
                         destination: route,
                         arrival_port: arrivalPoint,
+                        trip,
+                        return_date: returnDate,
+                        return_time: returnTime,
                         people,
                         luggage,
                         notes,
@@ -1461,6 +1543,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 service_code: 'other',
                 service_label: language === 'en' ? 'Contact form request' : 'Richiesta dal modulo contatti',
                 destination: payload.route,
+                trip: String(formData.get('trip') || 'arrival'),
+                return_date: String(formData.get('return-date') || '').trim(),
+                return_time: String(formData.get('return-time') || '').trim(),
                 people,
                 notes,
             };
@@ -1509,6 +1594,17 @@ document.addEventListener('DOMContentLoaded', () => {
                     errorMessage: messages.invalidTime,
                 });
                 setFeedback(contactFeedback, messages.invalidTime, 'error');
+                return;
+            }
+
+            const returnError = returnDateError(payload.lead.trip, payload.date, payload.lead.return_date, payload.lead.return_time);
+            if (returnError) {
+                trackFormError({
+                    formId: 'contact-form',
+                    errorType: 'invalid_return',
+                    errorMessage: returnError,
+                });
+                setFeedback(contactFeedback, returnError, 'error');
                 return;
             }
 
@@ -1571,11 +1667,21 @@ document.addEventListener('DOMContentLoaded', () => {
     bindDraftPersistence(contactForm, storageKeys.contactDraft, ['name', 'route', 'people', 'date']);
     if (heroBookingForm) {
         heroBookingForm.addEventListener('change', (event) => {
-            if (event.target.name === 'hero-service') {
+            if (['hero-service', 'hero-trip', 'hero-date'].includes(event.target.name)) {
                 updateHeroRoute();
             }
         });
         heroBookingForm.addEventListener('reset', () => window.setTimeout(updateHeroRoute));
+    }
+    if (contactForm) {
+        const updateContactTrip = () => {
+            const trip = contactForm.querySelector('[name="trip"]');
+            if (trip) {
+                showReturnFields(contactForm, '', trip.value === 'round_trip');
+            }
+        };
+        contactForm.addEventListener('change', updateContactTrip);
+        contactForm.addEventListener('reset', () => window.setTimeout(updateContactTrip));
     }
     loadOfficePrices();
 
@@ -1583,6 +1689,9 @@ document.addEventListener('DOMContentLoaded', () => {
     prefillHeroForm();
     prefillContactForm();
     applyDateTimeConstraints();
+    if (heroBookingForm) {
+        updateHeroRoute();
+    }
     renderCookieBanner();
     document.querySelectorAll('[data-cookie-reset]').forEach((button) => {
         button.addEventListener('click', () => {

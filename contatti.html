@@ -14,8 +14,8 @@
   <meta property="og:title" content="Contatti e Assistenza | Ischia Transfer Service">
   <meta property="og:description" content="Siamo sempre a tua disposizione! Contattaci per prenotare un transfer sicuro, ricevere assistenza o richiedere informazioni. Risposta rapida e massima affidabilità.">
   <meta property="og:image" content="https://www.ischiatransferservice.it/assets/ischia-bg.jpg">
-  <link href="styles/generated.css?v=20270114" rel="stylesheet">
-    <link href="styles/site.css?v=20270114" rel="stylesheet">
+  <link href="styles/generated.css?v=20270115" rel="stylesheet">
+    <link href="styles/site.css?v=20270115" rel="stylesheet">
 </head>
 <body class="its">
   <header class="fixed inset-x-0 top-0 z-50">
@@ -89,6 +89,11 @@
             <label class="form-field"><span>Numero persone</span><input type="number" name="people" min="1" step="1" placeholder="Quante persone?" required></label>
             <label class="form-field"><span>Orario indicativo</span><input type="time" name="time"></label>
           </div>
+          <div class="mt-5 grid gap-5 sm:grid-cols-3">
+            <label class="form-field"><span>Viaggio</span><select name="trip"><option value="arrival">Solo andata</option><option value="round_trip">Andata e ritorno</option><option value="departure">Solo ritorno</option></select></label>
+            <label class="form-field" hidden><span>Data del ritorno</span><input type="date" name="return-date"></label>
+            <label class="form-field" hidden><span>Ora volo, treno, nave</span><input type="time" name="return-time"></label>
+          </div>
           <label class="form-field mt-5"><span>Note (bagagli, bambini, richieste speciali)</span><textarea name="details" rows="5" placeholder="Es. 2 valigie grandi, 1 bambino, seggiolino"></textarea></label>
           <input type="text" name="website" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="mt-6 flex justify-end"><button type="submit" class="btn-primary justify-center border-0">Richiedi disponibilità</button></div>
@@ -141,8 +146,8 @@
     </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script src="scripts/main.min.js?v=20270114"></script>
-  <script src="scripts/effects.js?v=20270114"></script>
+  <script src="scripts/main.min.js?v=20270115"></script>
+  <script src="scripts/effects.js?v=20270115"></script>
 </body>
 </html>
 

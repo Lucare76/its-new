@@ -42,7 +42,7 @@
     });
 
     // 2. Prezzi: quanti siete, quanto spendete in tutto. I numeri vengono letti dalla tabella.
-    const table = document.querySelector('#prezzi .prices, #prices .prices');
+    const table = document.querySelector('#prezzi .prices:not(.zones), #prices .prices:not(.zones)');
     if (table) {
         const rows = Array.from(table.tBodies[0].rows);
         const names = Array.from(table.tHead.rows[0].cells).slice(1).map((cell) => cell.textContent);
@@ -52,18 +52,21 @@
         const box = document.createElement('div');
         box.className = 'total';
         box.innerHTML = `<fieldset><legend>${en ? 'How many of you?' : 'In quanti siete?'}</legend><div class="total-pick">${rows.map((row, index) => `<label><input type="radio" name="total-people" value="${index + 1}"><span>${index + 1}</span></label>`).join('')}</div></fieldset>`
+            + `<div class="trip-pick" role="radiogroup" aria-label="${en ? 'Trip' : 'Viaggio'}"><label><input type="radio" name="total-trip" value="arrival" checked><span>${en ? 'One way' : 'Solo andata'}</span></label><label><input type="radio" name="total-trip" value="round_trip"><span>${en ? 'Round trip' : 'Andata e ritorno'}</span></label></div>`
             + `<dl>${names.map((name) => `<div><dt>${name}</dt><dd>€<span></span></dd></div>`).join('')}</dl>`
             + `<p class="note">${en ? 'Total one way, for everyone.' : 'Totale a tratta, per tutti.'}</p>`;
         const link = table.closest('section').querySelector('a.text-link');
         link.before(box);
         const cells = Array.from(box.querySelectorAll('dd span'));
         const shown = cells.map(() => 0);
+        const note = box.querySelector('.note');
         let people = 2;
+        let trips = 1; // andata e ritorno = due tratte
         let frame = 0;
         const show = (count, animate) => {
             people = count;
             const from = shown.slice();
-            const to = each[count - 1].map((price) => price * count);
+            const to = each[count - 1].map((price) => price * count * trips);
             const start = performance.now();
             rows.forEach((row, index) => row.classList.toggle('is-picked', index === count - 1));
             cancelAnimationFrame(frame);
@@ -78,7 +81,15 @@
             };
             step(start);
         };
-        box.addEventListener('change', (event) => show(Number(event.target.value), !calm.matches));
+        box.addEventListener('change', ({ target }) => {
+            if (target.name === 'total-trip') {
+                trips = target.value === 'round_trip' ? 2 : 1;
+                note.textContent = trips === 2
+                    ? (en ? 'Total round trip, for everyone.' : 'Totale andata e ritorno, per tutti.')
+                    : (en ? 'Total one way, for everyone.' : 'Totale a tratta, per tutti.');
+            }
+            show(target.name === 'total-people' ? Number(target.value) : people, !calm.matches);
+        });
         box.querySelector('input[value="2"]').checked = true;
         show(2, false);
         // Prezzi aggiornati dal gestionale: il totale segue la tabella.
@@ -87,6 +98,11 @@
             const select = document.querySelector('[name="hero-people"]');
             const option = select && Array.from(select.options).find((item) => item.textContent.trim().startsWith(`${people} `));
             if (option) select.value = option.value;
+            const trip = document.querySelector(`[name="hero-trip"][value="${trips === 2 ? 'round_trip' : 'arrival'}"]`);
+            if (trip) {
+                trip.checked = true;
+                trip.dispatchEvent(new Event('change', { bubbles: true }));
+            }
         });
     }
 

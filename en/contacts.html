@@ -14,8 +14,8 @@
   <meta property="og:title" content="Ischia Transfer Contacts | Phone WhatsApp Email">
   <meta property="og:description" content="Request your private transfer in the Gulf of Naples.">
   <meta property="og:image" content="https://www.ischiatransferservice.it/assets/ischia-bg.jpg">
-  <link href="../styles/generated.css?v=20270114" rel="stylesheet">
-    <link href="../styles/site.css?v=20270114" rel="stylesheet">
+  <link href="../styles/generated.css?v=20270115" rel="stylesheet">
+    <link href="../styles/site.css?v=20270115" rel="stylesheet">
 </head>
 <body class="its">
   <header class="fixed inset-x-0 top-0 z-50">
@@ -87,6 +87,11 @@
             <label class="form-field"><span>Number of passengers</span><input type="number" name="people" min="1" step="1" placeholder="How many passengers?" required></label>
             <label class="form-field"><span>Estimated time</span><input type="time" name="time"></label>
           </div>
+          <div class="mt-5 grid gap-5 sm:grid-cols-3">
+            <label class="form-field"><span>Trip</span><select name="trip"><option value="arrival">One way</option><option value="round_trip">Round trip</option><option value="departure">Return only</option></select></label>
+            <label class="form-field" hidden><span>Return date</span><input type="date" name="return-date"></label>
+            <label class="form-field" hidden><span>Flight, train, ferry time</span><input type="time" name="return-time"></label>
+          </div>
           <label class="form-field mt-5"><span>Notes (luggage, children, special requests)</span><textarea name="details" rows="5" placeholder="Ex. 2 large suitcases, 1 child, child seat"></textarea></label>
           <input type="text" name="website" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="mt-6 flex justify-end"><button type="submit" class="btn-primary justify-center border-0">Check availability</button></div>
@@ -137,8 +142,8 @@
     </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script src="../scripts/main.min.js?v=20270114"></script>
-  <script src="../scripts/effects.js?v=20270114"></script>
+  <script src="../scripts/main.min.js?v=20270115"></script>
+  <script src="../scripts/effects.js?v=20270115"></script>
 </body>
 </html>
 

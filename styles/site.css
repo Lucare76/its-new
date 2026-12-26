@@ -226,7 +226,7 @@
 .its .page .contact-info-item p, .its .page .contact-info-item a { margin-top: 4px; font-size: 16px; font-weight: 600; color: var(--ink); }
 .its .contact-card { padding: 32px; border: 0; border-radius: 16px; background: var(--blue); box-shadow: none; }
 .its .form-field span { color: #fff; }
-.its .form-field input, .its .form-field textarea { width: 100%; min-height: 48px; border-radius: 10px; border-color: transparent; background: #fff; color: var(--ink); font-size: 16px; }
+.its .form-field input, .its .form-field select, .its .form-field textarea { width: 100%; min-height: 48px; border-radius: 10px; border-color: transparent; background: #fff; color: var(--ink); font-size: 16px; }
 .its .form-field input::placeholder, .its .form-field textarea::placeholder { color: #6b7487; }
 
 /* Linee bus */
@@ -510,9 +510,24 @@
 @keyframes page-out { to { opacity: 0; } }
 @keyframes page-in { from { opacity: 0; transform: translateY(16px); } }
 
-.booking-field[hidden] { display: none; }
+.booking-field[hidden], .form-field[hidden], .trip[hidden] { display: none; }
+
+/* Andata, andata e ritorno, ritorno */
+.its .trip { margin: 0; padding: 0; border: 0; }
+.its .trip legend { padding: 0; margin-bottom: 6px; font-size: 14px; color: var(--ink); }
+.its .trip-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.its .trip-pick label { position: relative; cursor: pointer; }
+.its .trip-pick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.its .trip-pick span { display: grid; place-items: center; min-height: 48px; padding: 4px 8px; border: 1px solid rgba(19, 33, 60, 0.24); border-radius: 10px; background: #fff; text-align: center; font-size: 14px; line-height: 18px; font-weight: 500; color: var(--ink); transition: background-color 150ms var(--ease), color 150ms var(--ease); }
+.its .trip-pick input:checked + span { background: var(--blue); border-color: var(--blue); color: #fff; }
+.its .trip-pick input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 3px; }
+.its .booking-field.is-wide { grid-column: 1 / -1; }
+.its .form-grid.two { align-items: end; }
+.its .total .trip-pick { grid-template-columns: 1fr 1fr; max-width: 320px; margin-top: 16px; }
 
 /* Foto iniziale con la luce dell'ora di Ischia (light.js) */
 .its .hero-light { position: absolute; inset: 0; opacity: 0; transition: opacity 2.4s cubic-bezier(0.4, 0, 0.2, 1); }
 .its .hero-light.is-on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .its .hero-light { transition: none; } }
+.its .form-field select { padding: 0 12px; }
+@media (max-width: 400px) { .its .form-grid.two input { padding: 0 8px; } }
