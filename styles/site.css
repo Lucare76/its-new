@@ -697,3 +697,7 @@
     .its #prezzi .split > :first-child, .its #prices .split > :first-child { position: sticky; top: 112px; }
     .its .hero-booking-progressive :is(input, select) { scroll-margin: 144px 0 24px; }
 }
+/* Gli altri servizi, subito sotto il titolo. */
+.its .hero-text .hero-also { margin-top: 12px; font-size: 16px; line-height: 32px; }
+.its .hero-text .hero-also a { white-space: nowrap; font-weight: 500; text-decoration-color: rgba(255, 255, 255, 0.5); }
+.its .hero-text .hero-also a:hover { text-decoration-color: #fff; }

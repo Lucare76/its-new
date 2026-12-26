@@ -620,6 +620,22 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
+    // Con il campo vuoto il calendario si aprirebbe su oggi: toccandolo, il ritorno parte dal giorno dell'arrivo.
+    const startReturnFromArrival = (form, prefix) => {
+        const field = form?.querySelector(`[name="${prefix}return-date"]`);
+        const arrival = form?.querySelector(`[name="${prefix}date"]`);
+        if (!field || !arrival) {
+            return;
+        }
+        field.closest('label').addEventListener('pointerdown', () => {
+            if (arrival.value && arrival.value >= getTodayIso() && (!field.value || field.value < arrival.value)) {
+                field.min = arrival.value;
+                field.value = arrival.value;
+                field.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+        });
+    };
+
     const updateHeroRoute = () => {
         const en = language === 'en';
         const code = heroBookingForm.querySelector('[name="hero-service"]')?.selectedOptions[0]?.dataset.code || '';
@@ -1631,6 +1647,8 @@ document.addEventListener('DOMContentLoaded', () => {
         contactForm.addEventListener('change', updateContactTrip);
         contactForm.addEventListener('reset', () => window.setTimeout(updateContactTrip));
     }
+    startReturnFromArrival(heroBookingForm, 'hero-');
+    startReturnFromArrival(contactForm, '');
     loadOfficePrices();
 
     forgetFormData();
