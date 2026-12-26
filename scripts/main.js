@@ -392,52 +392,12 @@ document.addEventListener('DOMContentLoaded', () => {
         form.addEventListener('pointerdown', markOpen, { once: true });
     };
 
-    const readDraft = (storageKey) => {
-        const raw = safeStorage.get(storageKey);
-        if (!raw) {
-            return {};
-        }
-        try {
-            return JSON.parse(raw);
-        } catch (error) {
-            return {};
-        }
-    };
-
-    const saveDraft = (storageKey, data) => {
-        safeStorage.set(storageKey, JSON.stringify(data));
-    };
-
-    const clearDraft = (storageKey) => {
-        safeStorage.remove(storageKey);
-    };
-
-    const bindDraftPersistence = (form, storageKey, fieldNames) => {
-        if (!form) {
-            return;
-        }
-
-        const persist = () => {
-            const formData = new FormData(form);
-            const draft = fieldNames.reduce((accumulator, fieldName) => {
-                accumulator[fieldName] = String(formData.get(fieldName) || '').trim();
-                return accumulator;
-            }, {});
-            saveDraft(storageKey, draft);
-        };
-
-        ['input', 'change'].forEach((eventName) => {
-            form.addEventListener(eventName, (event) => {
-                const target = event.target;
-                if (!(target instanceof HTMLElement)) {
-                    return;
-                }
-                if (!target.getAttribute('name') || !fieldNames.includes(target.getAttribute('name'))) {
-                    return;
-                }
-                persist();
-            });
-        });
+    // I dati scritti nei moduli non si conservano: a ogni apertura si riparte da campi vuoti.
+    // Vengono tolte anche le bozze salvate dalle versioni precedenti e i valori rimessi dal browser al ricaricamento.
+    const forgetFormData = () => {
+        safeStorage.remove(storageKeys.contactDraft);
+        safeStorage.remove(storageKeys.heroDraft);
+        [heroBookingForm, contactForm].forEach((form) => form?.reset());
     };
 
     const inferEventPosition = (element) => {
@@ -587,26 +547,20 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const params = new URLSearchParams(window.location.search);
-        const draft = readDraft(storageKeys.contactDraft);
         const defaults = {
-            name: draft.name || '',
-            route: params.get('route') || draft.route || '',
-            people: draft.people || params.get('people') || '2',
-            date: draft.date || params.get('date') || '',
+            route: params.get('route') || '',
+            people: params.get('people') || '2',
+            date: params.get('date') || '',
             time: params.get('time') || '',
             details: params.get('notes') || '',
         };
 
-        const nameField = contactForm.querySelector('[name="name"]');
         const routeField = contactForm.querySelector('[name="route"]');
         const peopleField = contactForm.querySelector('[name="people"]');
         const dateField = contactForm.querySelector('[name="date"]');
         const timeField = contactForm.querySelector('[name="time"]');
         const detailsField = contactForm.querySelector('[name="details"]');
 
-        if (nameField && !nameField.value && defaults.name) {
-            nameField.value = defaults.name;
-        }
         if (routeField && !routeField.value && defaults.route) {
             routeField.value = defaults.route;
         }
@@ -629,30 +583,8 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        const draft = readDraft(storageKeys.heroDraft);
-        const defaults = {
-            name: draft['hero-name'] || '',
-            phone: draft['hero-phone'] || '',
-            service: draft['hero-service'] || '',
-            arrival: draft['hero-arrival'] || '',
-            route: draft['hero-route'] || '',
-            people: draft['hero-people'] || '',
-            luggage: draft['hero-luggage'] || '',
-            date: draft['hero-date'] || '',
-            email: draft['hero-email'] || '',
-            time: draft['hero-time'] || '',
-            notes: draft['hero-notes'] || '',
-        };
-
-        ['hero-name', 'hero-phone', 'hero-service', 'hero-arrival', 'hero-route', 'hero-people', 'hero-luggage', 'hero-date', 'hero-email', 'hero-time', 'hero-notes'].forEach((fieldName) => {
-            const field = heroBookingForm.querySelector(`[name="${fieldName}"]`);
-            if (field && !field.value && defaults[fieldName.replace('hero-', '')]) {
-                field.value = defaults[fieldName.replace('hero-', '')];
-            }
-        });
-
         updateHeroRoute();
-        // I dati della visita precedente restano, ma si riparte sempre dal primo passo: titolo visibile, biglietto dopo "Continua".
+        // Si parte sempre dal primo passo: titolo visibile, biglietto dopo "Continua".
         setHeroFormExpanded(false);
     };
 
@@ -1515,7 +1447,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 heroFunnelState.submitted = true;
                 heroBookingForm.reset();
                 setHeroFormExpanded(false);
-                clearDraft(storageKeys.heroDraft);
                 document.dispatchEvent(new CustomEvent('its:sent', { detail: { form: heroBookingForm, reference: booking.reference } }));
             } catch (error) {
                 trackFormError({
@@ -1643,7 +1574,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     'success',
                 );
                 contactForm.reset();
-                clearDraft(storageKeys.contactDraft);
                 prefillContactForm();
                 document.dispatchEvent(new CustomEvent('its:sent', { detail: { form: contactForm, reference: booking.reference } }));
             } catch (error) {
@@ -1683,7 +1613,6 @@ document.addEventListener('DOMContentLoaded', () => {
     enrichContactCtaLinks();
     bindFormOpenTracking(heroBookingForm, 'hero-booking-form', 'PUBLIC_HERO_WIDGET');
     bindFormOpenTracking(contactForm, 'contact-form', 'PUBLIC_CONTACT_FORM');
-    bindDraftPersistence(contactForm, storageKeys.contactDraft, ['name', 'route', 'people', 'date']);
     if (heroBookingForm) {
         heroBookingForm.addEventListener('change', (event) => {
             if (['hero-service', 'hero-trip', 'hero-date'].includes(event.target.name)) {
@@ -1704,7 +1633,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     loadOfficePrices();
 
-    bindDraftPersistence(heroBookingForm, storageKeys.heroDraft, ['hero-name', 'hero-phone', 'hero-service', 'hero-arrival', 'hero-route', 'hero-people', 'hero-luggage', 'hero-date', 'hero-email', 'hero-time', 'hero-notes']);
+    forgetFormData();
     prefillHeroForm();
     prefillContactForm();
     applyDateTimeConstraints();
