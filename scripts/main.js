@@ -750,7 +750,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const luggage = (details.match(/(?:Bagagli|Luggage):\s*([^|]+)/i) || [])[1]?.trim() || '';
 
-        await emailjs.send('service_436gahf', 'template_wmuj1zo', {
+        // Solo il dominio vero scrive all'azienda: anteprime e prove usano un modello a parte.
+        const isLiveSite = /^(www\.)?ischiatransferservice\.it$/.test(window.location.hostname);
+        const template = isLiveSite ? 'template_wmuj1zo' : 'template_37bsxzu';
+
+        await emailjs.send('service_436gahf', template, {
             reference,
             name: payload.name,
             email: payload.email,
