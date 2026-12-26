@@ -701,3 +701,14 @@
 .its .hero-text .hero-also { margin-top: 12px; font-size: 16px; line-height: 32px; }
 .its .hero-text .hero-also a { white-space: nowrap; font-weight: 500; text-decoration-color: rgba(255, 255, 255, 0.5); }
 .its .hero-text .hero-also a:hover { text-decoration-color: #fff; }
+
+/* Tutto ciò che apre WhatsApp ha il suo verde. Testo scuro: il bianco su questo verde si legge male. */
+.its { --wa: #25d366; --wa-ink: #06281a; }
+.its a[href*="wa.me/"].btn-primary, .its a[href*="wa.me/"].btn-secondary, .its a[href*="wa.me/"].service-link { background: var(--wa); border-color: var(--wa); color: var(--wa-ink); }
+.its a[href*="wa.me/"].btn-primary:hover, .its a[href*="wa.me/"].btn-secondary:hover, .its a[href*="wa.me/"].service-link:hover { background: #1fbd5a; border-color: #1fbd5a; color: var(--wa-ink); }
+.its a[href*="wa.me/"].btn-primary svg, .its a[href*="wa.me/"].btn-secondary svg { color: var(--wa-ink); }
+.its a[href*="wa.me/"].service-link::before, .its a[href*="wa.me/"].btn-whatsapp::before { background: var(--wa-ink); }
+.its .whatsapp-float { background: var(--wa); }
+.its .mobile-link[href*="wa.me/"] { color: #0b6b38; font-weight: 600; }
+.its .footer-link[href*="wa.me/"] { color: var(--wa); }
+.its a[href*="wa.me/"]:not([class]) { color: #0b6b38; }
